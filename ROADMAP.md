@@ -59,7 +59,7 @@ Cada tarea cierra con su commit y se tilda acá.
 **Listo cuando:** aprobaste la dirección visual y el modelo de datos.
 
 ### Sprint 1: base técnica y datos
-- [ ] Proyecto Next.js + TypeScript + Tailwind, primer deploy en Vercel
+- [x] Proyecto Next.js + TypeScript + Tailwind, primer deploy en Vercel
 - [x] Tablas y RLS en Supabase
 - [x] Carga de 40 a 60 productos con especificaciones consistentes
 - [x] Layout general y navegación mobile
