@@ -1,0 +1,136 @@
+# Roadmap: tienda de hardware (demo de portafolio)
+
+> Estado: **borrador para aprobar**. Nombre de la tienda: pendiente.
+
+## Qué es
+
+Tienda online de componentes de PC pensada para que el comprador no se equivoque de pieza. Tiene catálogo con filtros de hardware, fichas completas, kits y un armador con boceto 3D que se completa a medida que sumás componentes.
+
+Es una demo: marca ficticia, precios y stock de ejemplo, pagos en modo de prueba y un aviso visible de que no se vende nada.
+
+## Stack
+
+- Next.js (App Router), React y TypeScript
+- Tailwind
+- Supabase: PostgreSQL, Auth y RLS
+- React Three Fiber para el 3D
+- Mercado Pago en modo de prueba
+- Vercel (el plan Hobby es para uso no comercial, una demo entra)
+
+## Alcance
+
+| Tema | En la demo |
+| --- | --- |
+| Filtros, fichas, buscador por SKU, stock | Completo |
+| Compatibilidad y Armá tu PC | Completo, es lo principal |
+| Comparador | Hasta 3 productos |
+| Precios | Transferencia vs. cuotas, impuestos visibles, envío antes de pagar |
+| Pagos | Mercado Pago de prueba y transferencia simulada |
+| Factura A o B | Se elige y se descarga un comprobante de ejemplo, sin conexión con ARCA |
+| Envíos y retiro | Costos fijos por zona, seguimiento simulado, turnos simples |
+| WhatsApp | Link con el mensaje ya armado, sin API |
+| Reseñas | Solo quien compró puede opinar; las precargadas dicen "de ejemplo" |
+| Tickets de soporte, instalación | Afuera: alcanza con FAQ y WhatsApp |
+| Protección anti-bots y backups propios | Afuera: solo límite de envíos en formularios |
+| Fotos | Propias, con licencia o renders. Nada bajado de tiendas |
+
+## Boceto 3D: opciones
+
+| Opción | A favor | En contra |
+| --- | --- | --- |
+| **A. Formas simples con medidas reales (recomendada)** | Liviano, funciona con cualquier producto, muestra si algo no entra | Se ve como maqueta, no como foto |
+| B. Un modelo 3D por componente | Más realista | Mucho peso, hay que conseguir o modelar cada pieza |
+| C. Capas 2D isométricas | Lo más rápido | No se puede girar |
+
+## Etapas
+
+Cada tarea cierra con su commit y se tilda acá.
+
+### Sprint 0: definición y diseño
+*Skills: impeccable, ui-ux-pro-max*
+- [ ] Nombre de la tienda
+- [ ] Historias de usuario y mapa del sitio
+- [ ] Modelo de datos
+- [ ] Wireframes de catálogo, ficha, armador y checkout
+- [ ] Revisar tus páginas de referencia y elegir la dirección visual entre varias propuestas
+- [ ] Sistema de diseño: color, tipografía, espaciado, componentes
+- [ ] Repo
+
+**Listo cuando:** aprobaste la dirección visual y el modelo de datos.
+
+### Sprint 1: base técnica y datos
+- [ ] Proyecto Next.js + TypeScript + Tailwind, primer deploy en Vercel
+- [ ] Tablas y RLS en Supabase
+- [ ] Carga de 40 a 60 productos con especificaciones consistentes
+- [ ] Layout general y navegación mobile
+
+**Listo cuando:** la URL pública lista productos reales de la base.
+
+### Sprint 2: catálogo y búsqueda
+*Skills: taste-skill, ui-ux-pro-max*
+- [ ] Filtros: socket, generación, DDR, watts, formato, interfaz, estado, stock
+- [ ] Filtros guardados en la URL
+- [ ] Buscador por SKU y modelo
+- [ ] Estados de carga, vacío y error
+
+**Listo cuando:** encontrás un producto por código y podés compartir una búsqueda filtrada.
+
+### Sprint 3: ficha y comparador
+- [ ] Ficha con medidas, conexiones, fotos y compatibilidad
+- [ ] Comparador de hasta 3 productos
+- [ ] URLs limpias y datos estructurados de producto
+
+**Listo cuando:** la ficha responde si la pieza te sirve sin salir a buscar afuera.
+
+### Sprint 4: compatibilidad y Armá tu PC
+- [ ] Reglas con tests: socket y BIOS, DDR, formato de mother y gabinete, largo de GPU, alto del cooler, watts y conectores de la fuente, ranuras M.2
+- [ ] Armador paso a paso que solo ofrece lo que hay en stock
+- [ ] Alertas que explican qué choca y cómo resolverlo
+- [ ] Guardar y compartir un armado
+- [ ] Kits listos, editables en el armador
+
+**Listo cuando:** se puede armar una PC entera sin 3D y ninguna combinación inválida pasa sin aviso.
+
+### Sprint 5: boceto 3D
+*Skills: emil-design-eng*
+- [ ] Gabinete y piezas con sus medidas
+- [ ] Cada componente entra en su lugar al elegirlo
+- [ ] Girar y acercar, también con el dedo
+- [ ] Carga diferida y alternativa si no hay WebGL o se pide menos movimiento
+
+**Listo cuando:** funciona fluido en un celular de gama media.
+
+### Sprint 6: carrito y checkout
+- [ ] Carrito con armados como grupo
+- [ ] Precio contado y cuotas, impuestos y envío
+- [ ] Compra rápida sin cuenta
+- [ ] Mercado Pago de prueba y estados del pago
+- [ ] Email de confirmación, link de WhatsApp y resumen descargable
+
+**Listo cuando:** una compra de prueba va de punta a punta y descuenta stock.
+
+### Sprint 7: cuenta y panel
+- [ ] Login y pedidos del cliente
+- [ ] Panel mínimo: stock, precios y estado de pedidos
+- [ ] Reseñas de compradores
+
+**Listo cuando:** un cambio de stock en el panel se ve en la tienda.
+
+### Sprint 8: confianza, legales y soporte
+- [ ] Garantía y cambios (RMA): marca vs. local, plazos, cómo tramitar
+- [ ] Botón de arrepentimiento visible desde el inicio, sin registro, con código de trámite (Disposición 954/2025)
+- [ ] Términos, devoluciones y privacidad, marcados como textos de demo
+- [ ] Empaque, qué revisar al recibir y FAQ de BIOS y drivers
+- [ ] Dos o tres guías cortas de compra
+
+**Listo cuando:** cualquiera encuentra cómo devolver algo en dos clics.
+
+### Sprint 9: pulido y publicación
+*Skills: impeccable, emil-design-eng, taste-skill*
+- [ ] Revisión visual contra diseño genérico
+- [ ] Accesibilidad: teclado, contraste, lectores
+- [ ] Rendimiento en mobile e imágenes livianas
+- [ ] README con decisiones y capturas
+- [ ] Sumarlo al portafolio
+
+**Listo cuando:** está publicado y enlazado desde tu portafolio.
