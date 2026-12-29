@@ -1,6 +1,6 @@
-# Roadmap: tienda de hardware (demo de portafolio)
+# Roadmap: Modernix (demo de portafolio)
 
-> Estado: **borrador para aprobar**. Nombre de la tienda: pendiente.
+> Estado: **aprobado**. Nombre: Modernix.
 
 ## Qué es
 
@@ -48,13 +48,13 @@ Cada tarea cierra con su commit y se tilda acá.
 
 ### Sprint 0: definición y diseño
 *Skills: impeccable, ui-ux-pro-max*
-- [ ] Nombre de la tienda
-- [ ] Historias de usuario y mapa del sitio
-- [ ] Modelo de datos
+- [x] Nombre de la tienda
+- [x] Historias de usuario y mapa del sitio
+- [x] Modelo de datos
 - [ ] Wireframes de catálogo, ficha, armador y checkout
 - [ ] Revisar tus páginas de referencia y elegir la dirección visual entre varias propuestas
 - [ ] Sistema de diseño: color, tipografía, espaciado, componentes
-- [ ] Repo
+- [x] Repo
 
 **Listo cuando:** aprobaste la dirección visual y el modelo de datos.
 
