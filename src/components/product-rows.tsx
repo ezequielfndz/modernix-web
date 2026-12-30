@@ -1,6 +1,5 @@
+import { money } from "@/lib/money";
 import type { Product } from "@/lib/product";
-
-const money = new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 });
 
 function stock({ stock }: Product) {
   if (stock === 0) return { text: "Sin stock", tone: "text-error" };
@@ -30,7 +29,7 @@ export function ProductRows({ products }: { products: Product[] }) {
         return (
           <li
             key={p.sku}
-            className="grid grid-cols-[1fr_auto] items-center gap-x-4 px-4 py-3 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_8rem_8rem]"
+            className="grid grid-cols-[1fr_auto] items-center gap-x-4 px-4 py-3 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_7rem_10rem]"
           >
             <div>
               <p className="font-semibold">{p.brand} {p.model}</p>
@@ -41,7 +40,7 @@ export function ProductRows({ products }: { products: Product[] }) {
             </div>
             <p className="col-span-2 text-sm md:col-span-1">{summary(p)}</p>
             <p className={`text-sm ${s.tone}`}>{s.text}</p>
-            <p className="col-start-2 row-start-1 text-right font-display text-2xl font-bold md:col-start-4">
+            <p className="col-start-2 row-start-1 whitespace-nowrap text-right font-display text-2xl font-black md:col-start-4">
               {money.format(p.priceTransfer)}
             </p>
           </li>

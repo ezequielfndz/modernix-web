@@ -28,7 +28,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
 
   return (
     <>
-      <h1 className="font-display text-5xl font-bold leading-none">{category.name}</h1>
+      <h1 className="font-display text-4xl font-black leading-none md:text-5xl">{category.name}</h1>
       <CategoryNav current={category.id} />
       <Suspense key={category.id} fallback={<Skeleton />}>
         <Results category={category.id} searchParams={searchParams} />
@@ -63,7 +63,7 @@ async function Results({ category, searchParams }: { category: Category; searchP
           ) : (
             <div className="border border-line bg-surface p-6">
               <p>Ningún producto cumple con todos los filtros.</p>
-              <Link href={`/productos/${category}`} className="mt-3 inline-flex min-h-11 items-center bg-accent px-6 font-semibold text-on-accent">
+              <Link href={`/productos/${category}`} className="mt-3 pill inline-flex min-h-11 items-center rounded-full bg-accent px-6 font-semibold text-on-accent">
                 Limpiar filtros
               </Link>
             </div>

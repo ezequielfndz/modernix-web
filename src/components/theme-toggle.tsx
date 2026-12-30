@@ -13,7 +13,7 @@ export function ThemeToggle() {
   }
 
   return (
-    <button type="button" onClick={toggle} aria-label="Cambiar tema" className="min-h-11 border border-line px-4">
+    <button type="button" onClick={toggle} aria-label="Cambiar tema" className="min-h-11 rounded-full border border-control px-3 sm:px-5">
       Tema
     </button>
   );

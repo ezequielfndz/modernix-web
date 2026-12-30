@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import "@fontsource/barlow/400.css";
-import "@fontsource/barlow/500.css";
-import "@fontsource/barlow/600.css";
-import "@fontsource/barlow-condensed/700.css";
+import "@fontsource/outfit/400.css";
+import "@fontsource/outfit/500.css";
+import "@fontsource/outfit/600.css";
+import "@fontsource/outfit/700.css";
+import "@fontsource/outfit/900.css";
 import "./globals.css";
 import { Header } from "@/components/header";
 

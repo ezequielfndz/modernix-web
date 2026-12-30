@@ -12,3 +12,5 @@ export const categories: { id: Category; name: string }[] = [
 ];
 
 export const findCategory = (id: string) => categories.find((c) => c.id === id);
+
+export const categoryImage = (id: Category) => `/img/categorias/${id}.webp`;

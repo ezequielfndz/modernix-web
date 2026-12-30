@@ -6,13 +6,14 @@ Base: banco de trabajo (gabinete al centro, piezas como ranuras), con explicacio
 
 | Token | Oscuro | Claro | Uso |
 | --- | --- | --- | --- |
-| bg | #17181a | #e9e7e1 | Fondo |
-| surface | #202225 | #f6f5f1 | Paneles |
-| ink | #f1efe9 | #17181a | Texto |
-| muted | #a5a39c | #55544f | Texto secundario |
-| line | #37393d | #c6c3ba | Bordes |
-| accent | #ff6a13 | #a83d00 | Acción y pieza activa |
-| on-accent | #17181a | #ffffff | Texto sobre accent |
+| bg | #000e1f | #f4f4f4 | Fondo |
+| surface | #0b1b30 | #ffffff | Paneles |
+| ink | #ffffff | #000e1f | Texto |
+| muted | #a7b0bd | #5b636e | Texto secundario |
+| line | #24354d | #dcdddf | Separadores |
+| control | #6b7c96 | #7b838f | Borde de botones y campos (3:1) |
+| accent | #8b97ff | #0000c5 | Acción y pieza activa |
+| on-accent | #000e1f | #ffffff | Texto sobre accent |
 | ok | #5bc98c | #1d6b42 | Compatible, en stock |
 | warn | #ffc53d | #754e00 | Poco margen, últimas unidades |
 | error | #ff7b72 | #b3261e | Incompatible |
@@ -20,22 +21,32 @@ Base: banco de trabajo (gabinete al centro, piezas como ranuras), con explicacio
 El estado nunca se comunica solo con color: siempre lleva texto.
 
 ## Tipografía
-- Títulos, precios y marca: Barlow Condensed 700
-- Texto e interfaz: Barlow 400, 500 y 600
+- Una sola familia: Outfit
+- Títulos, precios y marca: 900
+- Texto e interfaz: 400, 500, 600 y 700
 - Escala: 14, 16, 18, 26, 32, 52, 84 px
 
 ## Espacio y forma
 - Múltiplos de 4: 4, 8, 12, 16, 24, 32
-- Esquinas rectas, bordes de 1 px (2 px en lo seleccionado)
+- Botones, campos y opciones: píldora (30 px o más)
+- Paneles y listas: esquinas rectas
+- Bordes de 1 px (2 px en lo seleccionado)
 - Sin sombras ni degradados
 
 ## Componentes
-- **Botón:** primario (accent) y secundario (borde). Alto mínimo 44 px.
+- **Botón:** primario (accent relleno) y secundario (borde control), píldora. Alto mínimo 44 px.
 - **Ranura:** estados lista, eligiendo y falta.
 - **Opción de pieza:** nombre, precio y dato clave; borde accent si está elegida.
 - **Explicación:** barra lateral ok, warn o error, con título y motivo.
 - **Medidor de consumo:** watts estimados sobre la capacidad de la fuente.
 - **Fila de producto:** columnas alineadas para comparar.
+
+## Imágenes
+- Renders 3D estilo cartoon, en tres cuartos, con luz desde arriba a la izquierda
+- Paleta: azul marino, cobalto y blanco roto
+- Fondo transparente, sin texto, logos ni marcas
+- WebP de 640 px en `public/img/`, sobre el fondo `plate`
+- Son decorativas cuando el texto de al lado ya nombra la pieza (`alt` vacío)
 
 ## Movimiento
 - Presionar: escala 0.97 en 120 ms

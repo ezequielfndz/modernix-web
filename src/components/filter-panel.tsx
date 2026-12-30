@@ -41,7 +41,7 @@ export function FilterPanel({ groups, selected }: { groups: FilterGroup[]; selec
     <div aria-busy={pending}>
       <button
         type="button"
-        className="min-h-11 w-full border border-line px-4 md:hidden"
+        className="min-h-11 w-full rounded-full border border-control px-5 md:hidden"
         aria-expanded={open}
         aria-controls="filtros"
         onClick={() => setOpen(!open)}

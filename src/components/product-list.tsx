@@ -8,12 +8,12 @@ import { ProductRows } from "./product-rows";
 export function ProductList({ products, source }: Catalog) {
   return (
     <>
-      <h1 className="font-display text-5xl font-bold leading-none">Componentes</h1>
+      <h1 className="font-display text-4xl font-black leading-none md:text-5xl">Componentes</h1>
       <LocalDataNotice source={source} />
       <CategoryNav />
       {categories.map(({ id, name }) => (
         <section key={id} className="mt-10">
-          <h2 className="mb-3 font-display text-3xl font-bold">{name}</h2>
+          <h2 className="mb-3 font-display text-3xl font-black">{name}</h2>
           <ProductRows products={sortProducts(products.filter((p) => p.category === id))} />
         </section>
       ))}

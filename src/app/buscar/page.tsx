@@ -15,7 +15,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
 
   return (
     <>
-      <h1 className="font-display text-5xl font-bold leading-none">{query ? `Búsqueda: ${query}` : "Buscar"}</h1>
+      <h1 className="font-display text-4xl font-black leading-none md:text-5xl">{query ? `Búsqueda: ${query}` : "Buscar"}</h1>
       <LocalDataNotice source={source} />
       <p role="status" className="my-4 text-muted">
         {!query && "Escribí un SKU o un modelo en el buscador."}

@@ -1,0 +1,43 @@
+import { kits } from "@/data/kits";
+import type { Category } from "@/data/seed";
+import { money } from "@/lib/money";
+import type { Product } from "@/lib/product";
+
+const part: Record<Category, string> = {
+  cpu: "Procesador", motherboard: "Mother", ram: "Memoria", gpu: "Video",
+  storage: "Disco", psu: "Fuente", case: "Gabinete", cooler: "Cooler",
+};
+
+export function KitList({ products }: { products: Product[] }) {
+  return (
+    <ul className="grid gap-4 lg:grid-cols-3">
+      {kits.map((kit) => {
+        const parts = kit.skus.flatMap((sku) => products.find((p) => p.sku === sku) ?? []);
+        const complete = parts.length === kit.skus.length && parts.every((p) => p.stock > 0);
+        return (
+          <li key={kit.id} className="flex flex-col border border-line bg-surface p-5">
+            <h3 className="font-display text-2xl font-black">{kit.name}</h3>
+            <p className="text-muted">{kit.use}</p>
+            <dl className="mt-4 divide-y divide-line border-y border-line text-sm">
+              {parts.map((p) => (
+                <div key={p.sku} className="grid grid-cols-[6rem_1fr] gap-3 py-2">
+                  <dt className="text-muted">{part[p.category]}</dt>
+                  <dd>{p.brand} {p.model}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-auto pt-4">
+              <p className={`text-sm ${complete ? "text-ok" : "text-warn"}`}>
+                {complete ? "Todas las piezas en stock" : "Falta stock de alguna pieza"}
+              </p>
+              <p className="font-display text-3xl font-black">
+                {money.format(parts.reduce((total, p) => total + p.priceTransfer, 0))}
+              </p>
+              <p className="text-sm text-muted">Total por transferencia</p>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
