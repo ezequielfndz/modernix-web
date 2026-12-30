@@ -68,10 +68,10 @@ Cada tarea cierra con su commit y se tilda acá.
 
 ### Sprint 2: catálogo y búsqueda
 *Skills: taste-skill, ui-ux-pro-max*
-- [ ] Filtros: socket, generación, DDR, watts, formato, interfaz, estado, stock
-- [ ] Filtros guardados en la URL
-- [ ] Buscador por SKU y modelo
-- [ ] Estados de carga, vacío y error
+- [x] Filtros: socket, generación, DDR, watts, formato, interfaz, estado, stock
+- [x] Filtros guardados en la URL
+- [x] Buscador por SKU y modelo
+- [x] Estados de carga, vacío y error
 
 **Listo cuando:** encontrás un producto por código y podés compartir una búsqueda filtrada.
 
