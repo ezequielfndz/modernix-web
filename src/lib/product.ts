@@ -1,11 +1,15 @@
 import type { Category, Condition, Spec } from "@/data/seed";
+import { slugify } from "./slug";
 
 export interface Product {
   sku: string;
+  slug: string;
   category: Category;
   brand: string;
   model: string;
+  priceList: number;
   priceTransfer: number;
+  warrantyMonths: number;
   stock: number;
   condition: Condition;
   spec: Spec;
@@ -16,7 +20,9 @@ export interface ProductRow {
   categoria: Category;
   marca: string;
   modelo: string;
+  precio_lista: number;
   precio_transferencia: number;
+  garantia_meses: number;
   stock: number;
   estado: Condition;
   largo_mm: number | null;
@@ -33,10 +39,14 @@ export function toProduct(row: ProductRow): Product {
 
   return {
     sku: row.sku,
+    // Se arma acá para que la URL sea legible sin depender de lo cargado en la base.
+    slug: slugify(`${row.marca} ${row.modelo}`),
     category: row.categoria,
     brand: row.marca,
     model: row.modelo,
+    priceList: row.precio_lista,
     priceTransfer: row.precio_transferencia,
+    warrantyMonths: row.garantia_meses,
     stock: row.stock,
     condition: row.estado,
     spec,

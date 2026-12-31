@@ -1,4 +1,6 @@
 // Datos de ejemplo. Fuente única: `npm run seed` genera supabase/seed.sql.
+import { slugify } from "../lib/slug";
+
 export type Category = "cpu" | "motherboard" | "ram" | "gpu" | "storage" | "psu" | "case" | "cooler";
 export type Condition = "nuevo" | "outlet" | "reacondicionado";
 export type Spec = Record<string, string | number | boolean | string[] | Record<string, string>>;
@@ -22,7 +24,7 @@ type Row = [model: string, brand: string, price: number, stock: number, spec: Sp
 function group(category: Category, prefix: string, rows: Row[]): SeedProduct[] {
   return rows.map(([model, brand, price, stock, spec, condition = "nuevo"], i) => ({
     sku: `${prefix}-${String(i + 1).padStart(3, "0")}`,
-    slug: `${brand} ${model}`.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
+    slug: slugify(`${brand} ${model}`),
     category,
     brand,
     model,

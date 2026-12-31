@@ -48,7 +48,7 @@ describe("buscador", () => {
 describe("lectura de la base", () => {
   it("une las especificaciones de la categoría", () => {
     const product = toProduct({
-      sku: "GPU-001", categoria: "gpu", marca: "V", modelo: "M", precio_transferencia: 1, stock: 1,
+      sku: "GPU-001", categoria: "gpu", marca: "V", modelo: "M", precio_lista: 2, precio_transferencia: 1, garantia_meses: 36, stock: 1,
       estado: "nuevo", largo_mm: 240, cpu_specs: null, gpu_specs: { product_id: "x", consumo_w: 115 },
     });
     expect(product.spec).toEqual({ consumo_w: 115, largo_mm: 240 });

@@ -10,6 +10,7 @@ import { Header } from "@/components/header";
 import { Waves } from "@/components/waves";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://modernix-web.vercel.app"),
   title: { default: "Modernix", template: "%s · Modernix" },
   description: "Tienda demo de componentes de PC con armador y control de compatibilidad.",
 };

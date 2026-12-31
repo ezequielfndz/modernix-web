@@ -76,9 +76,10 @@ Cada tarea cierra con su commit y se tilda acá.
 **Listo cuando:** encontrás un producto por código y podés compartir una búsqueda filtrada.
 
 ### Sprint 3: ficha y comparador
-- [ ] Ficha con medidas, conexiones, fotos y compatibilidad
-- [ ] Comparador de hasta 3 productos
-- [ ] URLs limpias y datos estructurados de producto
+- [x] Ficha con medidas, conexiones y compatibilidad
+- [ ] Fotos de cada producto (por ahora, imagen de la categoría)
+- [x] Comparador de hasta 3 productos
+- [x] URLs limpias y datos estructurados de producto
 
 **Listo cuando:** la ficha responde si la pieza te sirve sin salir a buscar afuera.
 

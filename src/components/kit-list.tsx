@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { kits } from "@/data/kits";
 import type { Category } from "@/data/seed";
 import { money } from "@/lib/money";
@@ -22,7 +23,9 @@ export function KitList({ products }: { products: Product[] }) {
               {parts.map((p) => (
                 <div key={p.sku} className="grid grid-cols-[6rem_1fr] gap-3 py-2">
                   <dt className="text-muted">{part[p.category]}</dt>
-                  <dd>{p.brand} {p.model}</dd>
+                  <dd>
+                    <Link href={`/producto/${p.slug}`} className="hover:text-accent hover:underline">{p.brand} {p.model}</Link>
+                  </dd>
                 </div>
               ))}
             </dl>

@@ -59,7 +59,7 @@ async function Results({ category, searchParams }: { category: Category; searchP
             {results.length > 1 && ", primero lo que hay en stock y más barato"}
           </p>
           {results.length ? (
-            <ProductRows products={results} />
+            <ProductRows products={results} compare />
           ) : (
             <div className="border border-line bg-surface p-6">
               <p>Ningún producto cumple con todos los filtros.</p>

@@ -12,7 +12,7 @@ export interface Catalog {
 }
 
 const columns = [
-  "sku, categoria, marca, modelo, precio_transferencia, stock, estado, largo_mm",
+  "sku, categoria, marca, modelo, precio_lista, precio_transferencia, garantia_meses, stock, estado, largo_mm",
   ...categories.map((c) => `${c.id}_specs(*)`),
 ].join(", ");
 
@@ -24,9 +24,7 @@ export async function getCatalog(): Promise<Catalog> {
   if (!url || !key) {
     return {
       source: "local",
-      products: seed.map(({ sku, category, brand, model, priceTransfer, stock, condition, spec }) => ({
-        sku, category, brand, model, priceTransfer, stock, condition, spec,
-      })),
+      products: seed,
     };
   }
 
