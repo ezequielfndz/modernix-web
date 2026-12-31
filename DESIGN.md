@@ -49,7 +49,7 @@ El estado nunca se comunica solo con color: siempre lleva texto.
 - Son decorativas cuando el texto de al lado ya nombra la pieza (`alt` vacío)
 
 ## Movimiento
-- Logo: se llena con una ola en 2,4 s, una sola vez por carga
+- Logo: se llena con una ola en 4,5 s, una sola vez por carga
 - Olas de fondo en accent con poca opacidad, ciclos de 18 y 28 s
 - Presionar: escala 0.97 en 120 ms
 - Pieza entrando al gabinete: hasta 300 ms, `cubic-bezier(0.23, 1, 0.32, 1)`

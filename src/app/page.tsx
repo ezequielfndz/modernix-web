@@ -36,10 +36,10 @@ export default async function Home() {
           </div>
         </div>
         <Image
-          src={categoryImage("gpu")}
+          src="/img/portada.webp"
           alt=""
-          width={640}
-          height={640}
+          width={900}
+          height={900}
           preload
           sizes="(min-width: 768px) 30rem, 70vw"
           className="mx-auto w-full max-w-[30rem]"
