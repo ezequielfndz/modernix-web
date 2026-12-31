@@ -57,5 +57,11 @@ El estado nunca se comunica solo con color: siempre lleva texto.
 - Cambio de tema y teclado: sin animación
 - Con movimiento reducido: solo fundidos
 
+## Boceto 3D
+- Cajas planas con borde, colores del tema. Naranja: pieza que se está eligiendo. Rojo: pieza que choca.
+- Las medidas salen de la ficha; las externas del gabinete se derivan (boceto aproximado).
+- La pieza nueva entra desde el lado abierto en 380 ms (ease-out). Solo se dibuja cuando algo cambia.
+- Vista plana si no hay WebGL o se pide menos movimiento.
+
 ## Celular
 El gabinete arriba, las opciones abajo y el total fijo al pie.

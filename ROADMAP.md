@@ -94,10 +94,10 @@ Cada tarea cierra con su commit y se tilda acá.
 
 ### Sprint 5: boceto 3D
 *Skills: emil-design-eng*
-- [ ] Gabinete y piezas con sus medidas
-- [ ] Cada componente entra en su lugar al elegirlo
-- [ ] Girar y acercar, también con el dedo
-- [ ] Carga diferida y alternativa si no hay WebGL o se pide menos movimiento
+- [x] Gabinete y piezas con sus medidas
+- [x] Cada componente entra en su lugar al elegirlo
+- [x] Girar y acercar, también con el dedo
+- [x] Carga diferida y alternativa si no hay WebGL o se pide menos movimiento
 
 **Listo cuando:** funciona fluido en un celular de gama media.
 

@@ -8,6 +8,7 @@ import { categoryImage } from "@/lib/categories";
 import { money } from "@/lib/money";
 import type { Product } from "@/lib/product";
 import { specRows } from "@/lib/specs";
+import { CaseSketch } from "./case-sketch";
 
 const STORAGE_KEY = "modernix-armado";
 
@@ -94,7 +95,9 @@ export function BuildStudio({ products, query }: { products: Product[]; query: s
   const blocked = offered.filter((o) => !fits.includes(o));
 
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_24rem] lg:grid-rows-[auto_1fr]">
+    <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_24rem] lg:grid-rows-[auto_auto_1fr]">
+      <CaseSketch build={build} active={active} bad={errors.flatMap((i) => i.slots)} />
+
       <ul aria-label="Piezas del armado" className="grid grid-cols-3 gap-2 sm:grid-cols-5">
         {slots.map((s) => {
           const part = build[s.id];
@@ -121,7 +124,7 @@ export function BuildStudio({ products, query }: { products: Product[]; query: s
         })}
       </ul>
 
-      <section aria-labelledby="titulo-opciones" className="border border-t-4 border-line border-t-spark bg-surface p-4 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+      <section aria-labelledby="titulo-opciones" className="border border-t-4 border-line border-t-spark bg-surface p-4 lg:col-start-2 lg:row-span-3 lg:row-start-1">
         <h2 id="titulo-opciones" className="font-display text-2xl font-black">{slot.name}</h2>
         <p className="text-sm text-muted">
           {active === "gpu" && !isRequired(build, "gpu") && "Tu procesador tiene video integrado: la placa es opcional. "}
