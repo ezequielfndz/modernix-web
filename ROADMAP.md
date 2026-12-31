@@ -84,11 +84,11 @@ Cada tarea cierra con su commit y se tilda acá.
 **Listo cuando:** la ficha responde si la pieza te sirve sin salir a buscar afuera.
 
 ### Sprint 4: compatibilidad y Armá tu PC
-- [ ] Reglas con tests: socket y BIOS, DDR, formato de mother y gabinete, largo de GPU, alto del cooler, watts y conectores de la fuente, ranuras M.2
-- [ ] Armador paso a paso que solo ofrece lo que hay en stock
-- [ ] Alertas que explican qué choca y cómo resolverlo
-- [ ] Guardar y compartir un armado
-- [ ] Kits listos, editables en el armador
+- [x] Reglas con tests: socket y BIOS, DDR, formato de mother y gabinete, largo de GPU, alto del cooler, watts y conectores de la fuente, ranuras M.2
+- [x] Armador paso a paso que solo ofrece lo que hay en stock
+- [x] Alertas que explican qué choca y cómo resolverlo
+- [x] Guardar y compartir un armado
+- [x] Kits listos, editables en el armador
 
 **Listo cuando:** se puede armar una PC entera sin 3D y ninguna combinación inválida pasa sin aviso.
 

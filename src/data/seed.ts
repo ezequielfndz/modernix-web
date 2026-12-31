@@ -39,14 +39,14 @@ function group(category: Category, prefix: string, rows: Row[]): SeedProduct[] {
 
 const cpu = (socket: string, generacion: string, tdp_w: number, video_integrado: boolean, incluye_cooler: boolean): Spec =>
   ({ socket, generacion, tdp_w, video_integrado, incluye_cooler });
-const mb = (socket: string, chipset: string, ddr: string, formato: string, ranuras_ram: number, ranuras_m2: number): Spec =>
-  ({ socket, chipset, bios_min_por_generacion: {}, ddr, formato, ranuras_ram, ranuras_m2, puertos_sata: 4, conectores_cpu: "1x 8 pines" });
+const mb = (socket: string, chipset: string, ddr: string, formato: string, ranuras_ram: number, ranuras_m2: number, bios: Record<string, string> = {}): Spec =>
+  ({ socket, chipset, bios_min_por_generacion: bios, ddr, formato, ranuras_ram, ranuras_m2, puertos_sata: 4, conectores_cpu: "1x 8 pines" });
 const ram = (ddr: string, capacidad_gb: number, modulos: number, mhz: number, alto_mm: number): Spec =>
   ({ ddr, capacidad_gb, modulos, mhz, alto_mm });
 const gpu = (consumo_w: number, ranuras_ocupadas: number, conectores_energia: string, largo_mm: number): Spec =>
   ({ consumo_w, ranuras_ocupadas, conectores_energia, largo_mm });
 const ssd = (interfaz: string, formato: string, capacidad_gb: number): Spec => ({ interfaz, formato, capacidad_gb });
-const psu = (watts: number, certificacion: string): Spec => ({ watts, certificacion, formato: "ATX", conectores: "24 pines, 8 pines CPU, PCIe" });
+const psu = (watts: number, certificacion: string, pcie: string): Spec => ({ watts, certificacion, formato: "ATX", conectores: `24 pines, 8 pines CPU, ${pcie}` });
 const pcCase = (formatos_mother: string[], max_gpu_mm: number, max_cooler_mm: number): Spec =>
   ({ formatos_mother, max_gpu_mm, max_cooler_mm, formatos_psu: ["ATX"] });
 const cooler = (tipo: string, tdp_soportado_w: number, radiador_mm: number, alto_mm: number): Spec =>
@@ -62,12 +62,12 @@ export const products: SeedProduct[] = [
     ["Core i5-14600K", "Intel", 380000, 6, cpu("LGA1700", "14a generación", 125, true, false)],
   ]),
   ...group("motherboard", "MB", [
-    ["B550M Base", "Norte", 130000, 10, mb("AM4", "B550", "DDR4", "Micro ATX", 4, 2)],
+    ["B550M Base", "Norte", 130000, 10, mb("AM4", "B550", "DDR4", "Micro ATX", 4, 2, { "Ryzen 5000": "F11" })],
     ["A620M Base", "Norte", 120000, 12, mb("AM5", "A620", "DDR5", "Micro ATX", 2, 1)],
     ["B650M", "Norte", 190000, 8, mb("AM5", "B650", "DDR5", "Micro ATX", 4, 2)],
     ["X670 Pro", "Norte", 390000, 3, mb("AM5", "X670", "DDR5", "ATX", 4, 4)],
-    ["B760M DDR4", "Norte", 160000, 7, mb("LGA1700", "B760", "DDR4", "Micro ATX", 4, 2)],
-    ["Z790 DDR5", "Norte", 360000, 1, mb("LGA1700", "Z790", "DDR5", "ATX", 4, 4), "outlet"],
+    ["B760M DDR4", "Norte", 160000, 7, mb("LGA1700", "B760", "DDR4", "Micro ATX", 4, 2, { "14a generación": "F10" })],
+    ["Z790 DDR5", "Norte", 360000, 1, mb("LGA1700", "Z790", "DDR5", "ATX", 4, 4, { "14a generación": "F8" }), "outlet"],
   ]),
   ...group("ram", "RAM", [
     ["16 GB (2x8) DDR4 3200", "Pulso", 75000, 25, ram("DDR4", 16, 2, 3200, 34)],
@@ -94,12 +94,12 @@ export const products: SeedProduct[] = [
     ["NVMe 4 TB", "Cubo", 420000, 2, ssd("NVMe", "M.2 2280", 4000)],
   ]),
   ...group("psu", "PSU", [
-    ["500 W Bronze", "Voltio", 60000, 16, psu(500, "80 Plus Bronze")],
-    ["550 W Bronze", "Voltio", 75000, 14, psu(550, "80 Plus Bronze")],
-    ["650 W Bronze", "Voltio", 95000, 12, psu(650, "80 Plus Bronze")],
-    ["750 W Gold", "Voltio", 160000, 9, psu(750, "80 Plus Gold")],
-    ["850 W Gold", "Voltio", 210000, 5, psu(850, "80 Plus Gold")],
-    ["1000 W Platinum", "Voltio", 330000, 2, psu(1000, "80 Plus Platinum")],
+    ["500 W Bronze", "Voltio", 60000, 16, psu(500, "80 Plus Bronze", "1x PCIe 8 pines")],
+    ["550 W Bronze", "Voltio", 75000, 14, psu(550, "80 Plus Bronze", "1x PCIe 8 pines")],
+    ["650 W Bronze", "Voltio", 95000, 12, psu(650, "80 Plus Bronze", "2x PCIe 8 pines")],
+    ["750 W Gold", "Voltio", 160000, 9, psu(750, "80 Plus Gold", "2x PCIe 8 pines")],
+    ["850 W Gold", "Voltio", 210000, 5, psu(850, "80 Plus Gold", "3x PCIe 8 pines, 1x PCIe 16 pines")],
+    ["1000 W Platinum", "Voltio", 330000, 2, psu(1000, "80 Plus Platinum", "4x PCIe 8 pines, 1x PCIe 16 pines")],
   ]),
   ...group("case", "CAS", [
     ["Compacto M", "Chapa", 70000, 8, pcCase(["Micro ATX", "Mini ITX"], 280, 155)],

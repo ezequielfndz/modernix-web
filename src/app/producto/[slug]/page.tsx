@@ -111,7 +111,12 @@ export default async function ProductPage({ params }: Props) {
           <p className="font-display text-4xl font-black">{money.format(product.priceTransfer)}</p>
           <p className="mt-3">6 cuotas de {money.format(installment)}</p>
           <p className="text-sm text-muted">Total en cuotas {money.format(product.priceList)}. IVA incluido.</p>
-          <Link href={compareHref([product.slug])} className="pill mt-4 flex min-h-12 items-center justify-center rounded-full bg-accent px-6 font-medium text-on-accent">
+          {product.stock > 0 && (
+            <Link href={`/armar?sumar=${product.slug}`} className="pill mt-4 flex min-h-12 items-center justify-center rounded-full bg-accent px-6 font-medium text-on-accent">
+              Sumar a mi armado
+            </Link>
+          )}
+          <Link href={compareHref([product.slug])} className="pill mt-2 flex min-h-11 items-center justify-center rounded-full border border-control px-6">
             Comparar con otros
           </Link>
         </div>
@@ -157,7 +162,7 @@ export default async function ProductPage({ params }: Props) {
             })}
           </ul>
           <p className="mt-3 max-w-prose text-sm text-muted">
-            Comparamos cada pieza de a pares. No revisamos versión de BIOS ni cables de la fuente
+            Comparamos cada pieza de a pares. El armador revisa además BIOS, cables y discos con todas las piezas juntas
             {product.category === "gpu" || product.category === "psu" ? ", y la potencia supone un procesador de hasta 125 W" : ""}.
           </p>
         </section>

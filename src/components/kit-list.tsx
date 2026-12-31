@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { kits } from "@/data/kits";
+import { fromSkus, toQuery } from "@/lib/build";
 import type { Category } from "@/data/seed";
 import { money } from "@/lib/money";
 import type { Product } from "@/lib/product";
@@ -37,6 +38,9 @@ export function KitList({ products }: { products: Product[] }) {
                 {money.format(parts.reduce((total, p) => total + p.priceTransfer, 0))}
               </p>
               <p className="text-sm text-muted">Total por transferencia</p>
+              <Link href={`/armar?${toQuery(fromSkus(kit.skus, products))}`} className="pill mt-3 flex min-h-11 items-center justify-center rounded-full border border-control px-5 hover:border-accent">
+                Editar en el armador
+              </Link>
             </div>
           </li>
         );

@@ -1,11 +1,41 @@
 import type { Category } from "@/data/seed";
 import type { Product } from "./product";
 
+type Specs = Product["spec"];
 /** null: encaja. Texto: por qué no. */
-type Rule = (a: Product["spec"], b: Product["spec"]) => string | null;
+type Rule = (a: Specs, b: Specs) => string | null;
 
-// CPU de 125 W más 100 W para el resto, con 20 % de margen.
-export const psuFor = (gpuWatts: number) => Math.ceil(((gpuWatts + 225) * 1.2) / 10) * 10;
+/** Consumo del resto del equipo (mother, memoria, discos, ventiladores). */
+export const BASE_WATTS = 100;
+export const MARGIN = 1.2;
+
+// Sin saber el procesador, se supone uno de 125 W.
+export const psuFor = (gpuWatts: number) => Math.ceil(((gpuWatts + 125 + BASE_WATTS) * MARGIN) / 10) * 10;
+
+/** Cuenta los cables PCIe de la fuente. null si la base no trae ese detalle. */
+export function pcieCables(psu: Specs) {
+  const found = [...String(psu.conectores).matchAll(/(\d+)x PCIe (\d+) pines/g)];
+  if (!found.length) return null;
+  const of = (pins: number) => found.filter((m) => Number(m[2]) === pins).reduce((n, m) => n + Number(m[1]), 0);
+  return { eight: of(8), sixteen: of(16) };
+}
+
+/** Placas de 16 pines se pueden alimentar con dos cables de 8 usando el adaptador. */
+export function cableProblem(gpu: Specs, psu: Specs): { level: "error" | "warn"; text: string } | null {
+  const cables = pcieCables(psu);
+  const need = /(\d+)x (\d+) pines/.exec(String(gpu.conectores_energia));
+  if (!cables || !need) return null;
+  const [count, pins] = [Number(need[1]), Number(need[2])];
+  if (pins === 16) {
+    if (cables.sixteen >= count) return null;
+    return cables.eight >= 2
+      ? { level: "warn", text: "La placa usa 16 pines: vas a conectar dos cables de 8 con su adaptador" }
+      : { level: "error", text: "La placa usa 16 pines y la fuente no tiene cables suficientes ni para el adaptador" };
+  }
+  return cables.eight >= count
+    ? null
+    : { level: "error", text: `La placa pide ${count} cables PCIe de 8 pines y la fuente trae ${cables.eight}` };
+}
 
 const rules: Partial<Record<`${Category}:${Category}`, Rule>> = {
   "cpu:motherboard": (cpu, mb) => (cpu.socket === mb.socket ? null : `Socket distinto: ${cpu.socket} y ${mb.socket}`),
@@ -16,13 +46,15 @@ const rules: Partial<Record<`${Category}:${Category}`, Rule>> = {
     Number(gpu.largo_mm) <= Number(box.max_gpu_mm) ? null : `Mide ${gpu.largo_mm} mm y entran hasta ${box.max_gpu_mm} mm`,
   "gpu:psu": (gpu, psu) => {
     const need = psuFor(Number(gpu.consumo_w));
-    return Number(psu.watts) >= need ? null : `Pide unos ${need} W y entrega ${psu.watts} W`;
+    if (Number(psu.watts) < need) return `Pide unos ${need} W y entrega ${psu.watts} W`;
+    const cables = cableProblem(gpu, psu);
+    return cables?.level === "error" ? cables.text : null;
   },
   "cpu:cooler": (cpu, cooler) => {
     if (!(cooler.sockets as string[]).includes(String(cpu.socket))) return `No tiene anclaje para ${cpu.socket}`;
     return Number(cooler.tdp_soportado_w) >= Number(cpu.tdp_w) ? null : `Disipa ${cooler.tdp_soportado_w} W y el procesador pide ${cpu.tdp_w} W`;
   },
-  // En líquida el alto no decide: depende del radiador, que todavía no está cargado en los gabinetes.
+  // En líquida el alto no decide: depende del radiador, que el armador pide revisar.
   "cooler:case": (cooler, box) =>
     cooler.tipo !== "aire" || Number(cooler.alto_mm) <= Number(box.max_cooler_mm)
       ? null
