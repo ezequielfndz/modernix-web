@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { KitList } from "@/components/kit-list";
 import { LocalDataNotice } from "@/components/local-data-notice";
+import { Waves } from "@/components/waves";
 import { getCatalog } from "@/lib/catalog";
 import { categories, categoryImage } from "@/lib/categories";
 
@@ -20,7 +21,8 @@ export default async function Home() {
 
   return (
     <div className="space-y-16">
-      <section className="banda grid items-center gap-4 px-6 py-10 md:grid-cols-[1.1fr_1fr] md:px-12">
+      <section className="banda relative isolate grid items-center gap-4 overflow-hidden px-6 py-10 md:grid-cols-[1.1fr_1fr] md:px-12">
+        <Waves className="absolute inset-x-0 bottom-0 -z-10 h-32 opacity-20" />
         <div>
           <h1 className="font-display text-5xl font-black leading-none text-balance lg:text-7xl">Tu PC, pieza por pieza</h1>
           <p className="mt-4 max-w-md text-lg text-muted">

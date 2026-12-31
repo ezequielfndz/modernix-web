@@ -4,6 +4,7 @@ import Form from "next/form";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
 
 const links = [
@@ -34,7 +35,9 @@ export function Header() {
   return (
     <header className="border-b border-line" onKeyDown={(e) => e.key === "Escape" && setOpenedAt(null)}>
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 md:gap-8 md:px-8">
-        <Link href="/" className="font-display text-2xl font-black md:text-3xl">MODERNIX</Link>
+        <Link href="/" className="flex min-h-11 items-center">
+          <Logo />
+        </Link>
         <nav aria-label="Principal" className="hidden md:block">
           <ul className="flex gap-8">{items}</ul>
         </nav>
