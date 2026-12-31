@@ -127,6 +127,7 @@ Cada tarea cierra con su commit y se tilda acá.
 
 ### Sprint 9: pulido y publicación
 *Skills: impeccable, emil-design-eng, taste-skill*
+- [ ] Animaciones, transiciones y efectos al hacer scroll
 - [ ] Revisión visual contra diseño genérico
 - [ ] Accesibilidad: teclado, contraste, lectores
 - [ ] Rendimiento en mobile e imágenes livianas

@@ -15,7 +15,7 @@ export function KitList({ products }: { products: Product[] }) {
         const parts = kit.skus.flatMap((sku) => products.find((p) => p.sku === sku) ?? []);
         const complete = parts.length === kit.skus.length && parts.every((p) => p.stock > 0);
         return (
-          <li key={kit.id} className="flex flex-col border border-line bg-surface p-5">
+          <li key={kit.id} className="flex flex-col border border-t-4 border-line border-t-spark bg-surface p-5">
             <h3 className="font-display text-2xl font-black">{kit.name}</h3>
             <p className="text-muted">{kit.use}</p>
             <dl className="mt-4 divide-y divide-line border-y border-line text-sm">

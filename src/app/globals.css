@@ -2,7 +2,7 @@
 
 /* Tokens de DESIGN.md */
 :root {
-  --bg: #000e1f; --surface: #0b1b30; --ink: #ffffff; --muted: #a7b0bd; --line: #24354d; --control: #6b7c96; --plate: #25385a;
+  --bg: #000e1f; --surface: #0b1b30; --ink: #ffffff; --muted: #a7b0bd; --line: #24354d; --control: #6b7c96; --plate: #25385a; --spark: #ff7a1a; --on-spark: #000e1f;
   --accent: #8b97ff; --on-accent: #000e1f; --ok: #5bc98c; --warn: #ffc53d; --error: #ff7b72;
   color-scheme: dark;
 }
@@ -20,6 +20,8 @@
   --color-line: var(--line);
   --color-control: var(--control);
   --color-plate: var(--plate);
+  --color-spark: var(--spark);
+  --color-on-spark: var(--on-spark);
   --color-accent: var(--accent);
   --color-on-accent: var(--on-accent);
   --color-ok: var(--ok);
@@ -37,6 +39,13 @@ button:active, .pill:active { transform: scale(0.97); }
 @media (prefers-reduced-motion: reduce) {
   button, .pill { transition: none; }
   button:active, .pill:active { transform: none; }
+}
+
+/* Segundo color: detalles que cortan el azul. En el tema claro, nunca en texto chico. */
+.banda .ola-rapida path { fill: var(--spark); }
+.subrayado-ola::after {
+  content: ""; display: block; width: 72px; height: 8px; margin-top: 8px; background: var(--spark);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8'%3E%3Cpath d='M0 4q6-5 12 0t12 0' fill='none' stroke='black' stroke-width='3'/%3E%3C/svg%3E") repeat-x;
 }
 
 /* Franja azul marino de la portada: igual en los dos temas. */

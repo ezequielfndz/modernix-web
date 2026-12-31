@@ -14,6 +14,7 @@ Base: banco de trabajo (gabinete al centro, piezas como ranuras), con explicacio
 | control | #6b7c96 | #7b838f | Borde de botones y campos (3:1) |
 | accent | #8b97ff | #0000c5 | Acción y pieza activa |
 | on-accent | #000e1f | #ffffff | Texto sobre accent |
+| spark | #ff7a1a | #ff7a1a | Detalles de portada, subrayados y bordes; sobre él, texto #000e1f |
 | ok | #5bc98c | #1d6b42 | Compatible, en stock |
 | warn | #ffc53d | #754e00 | Poco margen, últimas unidades |
 | error | #ff7b72 | #b3261e | Incompatible |

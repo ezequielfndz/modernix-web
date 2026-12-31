@@ -24,12 +24,16 @@ export default async function Home() {
       <section className="banda relative isolate grid items-center gap-4 overflow-hidden px-6 py-10 md:grid-cols-[1.1fr_1fr] md:px-12">
         <Waves className="absolute inset-x-0 bottom-0 -z-10 h-32 opacity-20" />
         <div>
-          <h1 className="font-display text-5xl font-black leading-none text-balance lg:text-7xl">Tu PC, pieza por pieza</h1>
+          <h1 className="font-display text-5xl font-black leading-none text-balance lg:text-7xl">
+            Tu PC, <span className="text-spark">pieza por pieza</span>
+          </h1>
           <p className="mt-4 max-w-md text-lg text-muted">
             Componentes con sus medidas y consumo a la vista, para saber si encajan antes de comprar.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/armar" className={primary}>Armá tu PC</Link>
+            <Link href="/armar" className="pill inline-flex min-h-11 items-center rounded-full bg-spark px-6 font-medium text-on-spark">
+              Armá tu PC
+            </Link>
             <Link href="/#categorias" className="pill inline-flex min-h-11 items-center rounded-full border border-control px-6">
               Ver componentes
             </Link>
@@ -47,14 +51,14 @@ export default async function Home() {
       </section>
 
       <section id="categorias" aria-labelledby="titulo-categorias">
-        <h2 id="titulo-categorias" className="mb-4 font-display text-3xl font-black">Componentes</h2>
+        <h2 id="titulo-categorias" className="subrayado-ola mb-4 font-display text-3xl font-black">Componentes</h2>
         <LocalDataNotice source={source} />
         <ul className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
           {categories.map(({ id, name }) => {
             const count = products.filter((p) => p.category === id).length;
             return (
               <li key={id}>
-                <Link href={`/productos/${id}`} className="pill group flex h-full flex-col border border-line bg-surface hover:border-accent">
+                <Link href={`/productos/${id}`} className="pill group flex h-full flex-col border border-b-4 border-line border-b-spark bg-surface hover:border-accent hover:border-b-spark">
                   <span className="block bg-plate p-4">
                     <Image
                       src={categoryImage(id)}
@@ -81,7 +85,7 @@ export default async function Home() {
           <Image src={categoryImage("case")} alt="" width={640} height={640} sizes="(min-width: 768px) 28rem, 80vw" className="mx-auto w-full max-w-md" />
         </div>
         <div>
-          <h2 id="titulo-armador" className="font-display text-4xl font-black text-balance">Armá tu PC sin adivinar</h2>
+          <h2 id="titulo-armador" className="subrayado-ola font-display text-4xl font-black text-balance">Armá tu PC sin adivinar</h2>
           <dl className="mt-6 space-y-4">
             {checks.map(({ title, text }) => (
               <div key={title} className="border-l-4 border-ok pl-4">
@@ -95,7 +99,7 @@ export default async function Home() {
       </section>
 
       <section aria-labelledby="titulo-kits">
-        <h2 id="titulo-kits" className="mb-4 font-display text-3xl font-black">Equipos ya armados</h2>
+        <h2 id="titulo-kits" className="subrayado-ola mb-4 font-display text-3xl font-black">Equipos ya armados</h2>
         <KitList products={products} />
       </section>
     </div>
