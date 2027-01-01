@@ -93,6 +93,7 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
 
       <div className="flex flex-wrap gap-3 print:hidden">
         <PrintButton />
+        {order.status !== "cancelado" && <Link href={`/arrepentimiento?pedido=${number}`} className={`pill flex items-center ${button}`}>Arrepentirme de esta compra</Link>}
         <a href={`https://wa.me/?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener noreferrer" className={`pill flex items-center ${button}`}>Consultar por WhatsApp</a>
         <Link href="/" className={`pill flex items-center ${button}`}>Seguir mirando</Link>
       </div>

@@ -5,15 +5,17 @@ import { StockRow } from "@/components/stock-row";
 import { getCatalog } from "@/lib/catalog";
 import { money } from "@/lib/money";
 import { listOrders, total } from "@/lib/orders";
+import { listRequests } from "@/lib/request-store";
+import { requestStates } from "@/lib/requests";
 import { allReviews } from "@/lib/reviews";
 import { accountsReady, getUser } from "@/lib/session";
 import { mask, nextStates, statusNames } from "@/lib/status";
-import { advanceOrder, deleteReview } from "./actions";
+import { advanceOrder, deleteReview, moveRequest } from "./actions";
 
 export const metadata: Metadata = { title: "Panel de vendedor", robots: { index: false } };
 export const dynamic = "force-dynamic";
 
-const tabs = { pedidos: "Pedidos", stock: "Stock y precios", resenas: "Reseñas" };
+const tabs = { pedidos: "Pedidos", stock: "Stock y precios", resenas: "Reseñas", tramites: "Trámites" };
 const button = "min-h-11 rounded-full border border-control px-5";
 
 export default async function PanelPage({ searchParams }: { searchParams: Promise<{ demo?: string; ver?: string }> }) {
@@ -47,6 +49,7 @@ export default async function PanelPage({ searchParams }: { searchParams: Promis
       {tab === "pedidos" && <Orders readOnly={readOnly} />}
       {tab === "stock" && <Stock readOnly={readOnly} />}
       {tab === "resenas" && <Reviews readOnly={readOnly} />}
+      {tab === "tramites" && <Requests readOnly={readOnly} />}
     </>
   );
 }
@@ -110,6 +113,38 @@ async function Reviews({ readOnly }: { readOnly: boolean }) {
           <p className="text-sm text-muted">{r.author}{r.example ? " (reseña de ejemplo)" : ""}</p>
           {!readOnly && (
             <form action={deleteReview.bind(null, r.id)}><button className={`mt-2 ${button}`}>Borrar</button></form>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+async function Requests({ readOnly }: { readOnly: boolean }) {
+  const requests = await listRequests();
+  if (!requests.length) return <p>Todavía no hay trámites.</p>;
+  return (
+    <ul className="space-y-3">
+      {requests.map((r, i) => (
+        <li key={i} className="border border-line bg-surface p-4">
+          <h2 className="font-semibold">
+            {r.type === "garantia" ? "Garantía" : "Arrepentimiento"} {readOnly ? `${r.code.slice(0, 3)}•••` : r.code}
+          </h2>
+          <p className="text-sm">
+            <strong>{r.status}</strong>. {new Date(r.createdAt).toLocaleString("es-AR", { timeZone: "America/Argentina/Buenos_Aires", dateStyle: "short", timeStyle: "short" })}
+          </p>
+          <p className="text-sm text-muted">
+            {readOnly ? `${mask(r.contact.nombre)}, ${mask(r.contact.email)}` : `${r.contact.nombre}, ${r.contact.email}`}
+            {r.contact.pedido && !readOnly ? `. Pedido ${r.contact.pedido}` : ""}
+          </p>
+          {/* El comentario es texto libre y puede traer datos personales. */}
+          {!readOnly && r.contact.detalle && <p className="mt-1 text-sm">{r.contact.detalle}</p>}
+          {!readOnly && (
+            <div className="mt-2 flex flex-wrap gap-2">
+              {requestStates.filter((s) => s !== r.status).map((s) => (
+                <form key={s} action={moveRequest.bind(null, r.id, s)}><button className={button}>Marcar: {s}</button></form>
+              ))}
+            </div>
           )}
         </li>
       ))}

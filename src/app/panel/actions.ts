@@ -2,6 +2,8 @@
 
 import { revalidatePath } from "next/cache";
 import { setStatus } from "@/lib/orders";
+import { setRequestState } from "@/lib/request-store";
+import { requestStates, type RequestState } from "@/lib/requests";
 import { getUser, userClient } from "@/lib/session";
 import { nextStates, parseProductEdit, type Status } from "@/lib/status";
 
@@ -30,4 +32,10 @@ export async function deleteReview(id: string) {
   const client = await userClient();
   await client.from("reviews").delete().eq("id", id);
   revalidatePath("/", "layout");
+}
+
+export async function moveRequest(id: string, to: RequestState) {
+  if (!(await seller()) || !requestStates.includes(to)) return;
+  await setRequestState(id, to);
+  revalidatePath("/panel");
 }

@@ -39,6 +39,10 @@ El panel está en `/panel`. En `/panel?demo=1` cualquiera puede mirarlo, sin cam
 
 Sin ese token la tienda funciona igual, solo con transferencia simulada. En local no llega el aviso automático: el pago se confirma al volver a la página del pedido.
 
+## Trámites y textos
+
+El botón de arrepentimiento y la garantía funcionan sin cuenta y entregan un código. Se guardan en la tabla `requests` (necesita `SUPABASE_SECRET_KEY`) y se ven en el panel, pestaña Trámites. Los términos, la privacidad y las condiciones de devolución son textos de demo, no asesoramiento legal.
+
 ## Comandos
 
 | Comando | Qué hace |

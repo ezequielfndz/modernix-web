@@ -118,11 +118,11 @@ Cada tarea cierra con su commit y se tilda acá.
 **Listo cuando:** un cambio de stock en el panel se ve en la tienda.
 
 ### Sprint 8: confianza, legales y soporte
-- [ ] Garantía y cambios (RMA): marca vs. local, plazos, cómo tramitar
-- [ ] Botón de arrepentimiento visible desde el inicio, sin registro, con código de trámite (Disposición 954/2025)
-- [ ] Términos, devoluciones y privacidad, marcados como textos de demo
-- [ ] Empaque, qué revisar al recibir y FAQ de BIOS y drivers
-- [ ] Dos o tres guías cortas de compra
+- [x] Garantía y cambios (RMA): marca vs. local, plazos, cómo tramitar
+- [x] Botón de arrepentimiento visible desde el inicio, sin registro, con código de trámite (Disposición 954/2025)
+- [x] Términos, devoluciones y privacidad, marcados como textos de demo
+- [x] Empaque, qué revisar al recibir y FAQ de BIOS y drivers
+- [x] Dos o tres guías cortas de compra
 
 **Listo cuando:** cualquiera encuentra cómo devolver algo en dos clics.
 
