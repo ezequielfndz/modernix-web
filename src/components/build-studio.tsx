@@ -8,6 +8,7 @@ import { categoryImage } from "@/lib/categories";
 import { money } from "@/lib/money";
 import type { Product } from "@/lib/product";
 import { specRows } from "@/lib/specs";
+import { AddToCart } from "./add-to-cart";
 import { CaseSketch } from "./case-sketch";
 
 const STORAGE_KEY = "modernix-armado";
@@ -226,7 +227,10 @@ export function BuildStudio({ products, query }: { products: Product[]; query: s
             <button type="button" className="min-h-11 rounded-full border border-control px-5" onClick={share}>Copiar enlace</button>
           </>
         )}
-        {next && (
+        {!pending.length && !errors.length && (
+          <AddToCart key={parts.map((p) => p.sku).join()} build={{ name: "Tu armado", skus: parts.map((p) => p.sku) }} className="min-h-11 rounded-full bg-accent px-6 font-medium text-on-accent" />
+        )}
+        {pending.length > 0 && next && (
           <button type="button" className="min-h-11 rounded-full bg-accent px-6 font-medium text-on-accent" onClick={() => setActive(next.id)}>
             Seguir con {next.name.toLowerCase()}
           </button>

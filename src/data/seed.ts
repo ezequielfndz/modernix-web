@@ -47,8 +47,8 @@ const gpu = (consumo_w: number, ranuras_ocupadas: number, conectores_energia: st
   ({ consumo_w, ranuras_ocupadas, conectores_energia, largo_mm });
 const ssd = (interfaz: string, formato: string, capacidad_gb: number): Spec => ({ interfaz, formato, capacidad_gb });
 const psu = (watts: number, certificacion: string, pcie: string): Spec => ({ watts, certificacion, formato: "ATX", conectores: `24 pines, 8 pines CPU, ${pcie}` });
-const pcCase = (formatos_mother: string[], max_gpu_mm: number, max_cooler_mm: number): Spec =>
-  ({ formatos_mother, max_gpu_mm, max_cooler_mm, formatos_psu: ["ATX"] });
+const pcCase = (formatos_mother: string[], max_gpu_mm: number, max_cooler_mm: number, max_radiador_mm: number): Spec =>
+  ({ formatos_mother, max_gpu_mm, max_cooler_mm, max_radiador_mm, formatos_psu: ["ATX"] });
 const cooler = (tipo: string, tdp_soportado_w: number, radiador_mm: number, alto_mm: number): Spec =>
   ({ sockets: ["AM4", "AM5", "LGA1700"], tipo, tdp_soportado_w, radiador_mm, alto_mm });
 
@@ -102,12 +102,12 @@ export const products: SeedProduct[] = [
     ["1000 W Platinum", "Voltio", 330000, 2, psu(1000, "80 Plus Platinum", "4x PCIe 8 pines, 1x PCIe 16 pines")],
   ]),
   ...group("case", "CAS", [
-    ["Compacto M", "Chapa", 70000, 8, pcCase(["Micro ATX", "Mini ITX"], 280, 155)],
-    ["Torre Media", "Chapa", 110000, 11, pcCase(["ATX", "Micro ATX", "Mini ITX"], 330, 165)],
-    ["Torre Malla", "Chapa", 150000, 7, pcCase(["ATX", "Micro ATX", "Mini ITX"], 380, 170)],
-    ["Cubo ITX", "Chapa", 160000, 3, pcCase(["Mini ITX"], 300, 70)],
-    ["Torre Grande", "Chapa", 240000, 2, pcCase(["ATX", "Micro ATX", "Mini ITX"], 420, 185)],
-    ["Torre Media outlet", "Chapa", 80000, 1, pcCase(["ATX", "Micro ATX"], 330, 160), "outlet"],
+    ["Compacto M", "Chapa", 70000, 8, pcCase(["Micro ATX", "Mini ITX"], 280, 155, 240)],
+    ["Torre Media", "Chapa", 110000, 11, pcCase(["ATX", "Micro ATX", "Mini ITX"], 330, 165, 280)],
+    ["Torre Malla", "Chapa", 150000, 7, pcCase(["ATX", "Micro ATX", "Mini ITX"], 380, 170, 360)],
+    ["Cubo ITX", "Chapa", 160000, 3, pcCase(["Mini ITX"], 300, 70, 240)],
+    ["Torre Grande", "Chapa", 240000, 2, pcCase(["ATX", "Micro ATX", "Mini ITX"], 420, 185, 360)],
+    ["Torre Media outlet", "Chapa", 80000, 1, pcCase(["ATX", "Micro ATX"], 330, 160, 240), "outlet"],
   ]),
   ...group("cooler", "COO", [
     ["Aire 120", "Brisa", 45000, 20, cooler("aire", 150, 0, 154)],

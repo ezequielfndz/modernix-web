@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AddToCart } from "@/components/add-to-cart";
 import { LocalDataNotice } from "@/components/local-data-notice";
 import { stockLabel } from "@/lib/stock";
 import { getCatalog } from "@/lib/catalog";
@@ -112,9 +113,12 @@ export default async function ProductPage({ params }: Props) {
           <p className="mt-3">6 cuotas de {money.format(installment)}</p>
           <p className="text-sm text-muted">Total en cuotas {money.format(product.priceList)}. IVA incluido.</p>
           {product.stock > 0 && (
-            <Link href={`/armar?sumar=${product.slug}`} className="pill mt-4 flex min-h-12 items-center justify-center rounded-full bg-accent px-6 font-medium text-on-accent">
-              Sumar a mi armado
-            </Link>
+            <>
+              <AddToCart sku={product.sku} stock={product.stock} className="mt-4 min-h-12 w-full rounded-full bg-accent px-6 font-medium text-on-accent disabled:opacity-60" />
+              <Link href={`/armar?sumar=${product.slug}`} className="pill mt-2 flex min-h-11 items-center justify-center rounded-full border border-control px-6">
+                Sumar a mi armado
+              </Link>
+            </>
           )}
           <Link href={compareHref([product.slug])} className="pill mt-2 flex min-h-11 items-center justify-center rounded-full border border-control px-6">
             Comparar con otros

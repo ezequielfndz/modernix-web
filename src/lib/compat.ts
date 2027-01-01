@@ -54,11 +54,15 @@ const rules: Partial<Record<`${Category}:${Category}`, Rule>> = {
     if (!(cooler.sockets as string[]).includes(String(cpu.socket))) return `No tiene anclaje para ${cpu.socket}`;
     return Number(cooler.tdp_soportado_w) >= Number(cpu.tdp_w) ? null : `Disipa ${cooler.tdp_soportado_w} W y el procesador pide ${cpu.tdp_w} W`;
   },
-  // En líquida el alto no decide: depende del radiador, que el armador pide revisar.
-  "cooler:case": (cooler, box) =>
-    cooler.tipo !== "aire" || Number(cooler.alto_mm) <= Number(box.max_cooler_mm)
-      ? null
-      : `Mide ${cooler.alto_mm} mm de alto y entran hasta ${box.max_cooler_mm} mm`,
+  // En aire decide el alto; en líquida, el largo del radiador.
+  "cooler:case": (cooler, box) => {
+    if (cooler.tipo === "aire") {
+      return Number(cooler.alto_mm) <= Number(box.max_cooler_mm) ? null : `Mide ${cooler.alto_mm} mm de alto y entran hasta ${box.max_cooler_mm} mm`;
+    }
+    // Sin el dato en la base no se puede asegurar nada: no se bloquea.
+    const max = box.max_radiador_mm;
+    return max === undefined || Number(cooler.radiador_mm) <= Number(max) ? null : `El radiador mide ${cooler.radiador_mm} mm y entran hasta ${max} mm`;
+  },
 };
 
 /** undefined: no hay regla entre esas dos categorías. */

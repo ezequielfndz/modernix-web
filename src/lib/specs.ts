@@ -9,7 +9,7 @@ const fields: Record<Product["category"], Field[]> = {
   gpu: [["largo_mm", "Largo", "mm"], ["ranuras_ocupadas", "Ranuras que ocupa"], ["consumo_w", "Consumo", "W"], ["conectores_energia", "Alimentación"]],
   storage: [["capacidad_gb", "Capacidad", "GB"], ["interfaz", "Interfaz"], ["formato", "Formato"]],
   psu: [["watts", "Potencia", "W"], ["certificacion", "Certificación"], ["formato", "Formato"], ["conectores", "Conectores"]],
-  case: [["formatos_mother", "Mothers que admite"], ["max_gpu_mm", "Placa de video de hasta", "mm"], ["max_cooler_mm", "Cooler de hasta", "mm"], ["formatos_psu", "Fuentes que admite"]],
+  case: [["formatos_mother", "Mothers que admite"], ["max_gpu_mm", "Placa de video de hasta", "mm"], ["max_cooler_mm", "Cooler de hasta", "mm"], ["max_radiador_mm", "Radiador de hasta", "mm"], ["formatos_psu", "Fuentes que admite"]],
   cooler: [["tipo", "Tipo"], ["sockets", "Sockets"], ["tdp_soportado_w", "Disipa hasta", "W"], ["alto_mm", "Alto", "mm"], ["radiador_mm", "Radiador", "mm"]],
 };
 

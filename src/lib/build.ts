@@ -78,7 +78,7 @@ export function issues(build: Build): Issue[] {
     }
   }
 
-  if (cooler && cooler.spec.tipo !== "aire" && build.case) {
+  if (cooler && cooler.spec.tipo !== "aire" && build.case && build.case.spec.max_radiador_mm === undefined) {
     add("warn", "Revisá el radiador", `Confirmá que el gabinete admita un radiador de ${cooler.spec.radiador_mm} mm.`, ["cooler", "case"]);
   }
 

@@ -34,6 +34,7 @@ const criteria: Record<string, Criterion> = {
   watts: more("watts", "Más potencia", "Menos potencia"),
   max_gpu_mm: more("max_gpu_mm", "Entran más largas", "Entran más cortas"),
   max_cooler_mm: more("max_cooler_mm", "Entran más altos", "Entran más bajos"),
+  max_radiador_mm: more("max_radiador_mm", "Entran radiadores más largos", "Entran radiadores más cortos"),
   tdp_soportado_w: more("tdp_soportado_w", "Enfría más", "Enfría menos"),
   formatos_mother: count("formatos_mother"),
   sockets: count("sockets"),

@@ -70,3 +70,14 @@ describe("reglas del armador", () => {
     expect(fromQuery("cpu=no-existe&gpu=amd-ryzen-5-5600", products)).toEqual({});
   });
 });
+
+describe("radiador", () => {
+  it("un radiador que no entra en el gabinete es un error", () => {
+    const found = issues(fromSkus(["CPU-004", "COO-005", "CAS-001"], products));
+    expect(found.find((i) => i.level === "error")?.detail).toContain("360 mm");
+  });
+  it("uno que entra no avisa nada raro", () => {
+    const found = issues(fromSkus(["CPU-004", "COO-005", "CAS-005"], products));
+    expect(found.some((i) => i.level !== "ok" && i.slots.includes("case"))).toBe(false);
+  });
+});

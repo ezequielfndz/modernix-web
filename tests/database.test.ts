@@ -28,6 +28,8 @@ beforeAll(async () => {
   `);
   await db.exec(read("supabase/migrations/0001_schema.sql"));
   await db.exec(read("supabase/migrations/0002_rls.sql"));
+  await db.exec(read("supabase/migrations/0004_radiador.sql"));
+  await db.exec(read("supabase/migrations/0005_pedidos.sql"));
   await db.exec(read("supabase/seed.sql"));
   await db.exec(read("supabase/seed.sql"));
 });
@@ -68,5 +70,43 @@ describe("permisos", () => {
     expect((await as("authenticated", a, "select id from orders")).rows).toHaveLength(1);
     expect((await as("authenticated", b, "select id from orders")).rows).toHaveLength(0);
     await expect(as("anon", null, "select id from orders")).rejects.toThrow(/permission denied/);
+  });
+});
+
+describe("pedidos", () => {
+  const stock = async (sku: string) =>
+    (await db.query<{ stock: number }>(`select stock from products where sku = '${sku}'`)).rows[0].stock;
+  const create = (items: object[], medio = "transferencia") =>
+    db.query<{ token: string }>(
+      `select crear_pedido('${JSON.stringify(items)}', '{}', '{}', 'Envío a domicilio', '${medio}', 'B', '[]') as token`,
+    );
+
+  it("descuenta stock, toma el precio de la base y lo devuelve al cancelar", async () => {
+    const before = await stock("CPU-001");
+    const { rows } = await create([{ sku: "CPU-001", cantidad: 1 }, { sku: "CPU-001", cantidad: 1 }]);
+    expect(await stock("CPU-001")).toBe(before - 2);
+    const items = await db.query<{ precio: number; cantidad: number }>(
+      `select precio, cantidad from order_items i join orders o on o.id = i.order_id where o.token = '${rows[0].token}'`,
+    );
+    expect(items.rows).toEqual([{ precio: products[0].priceTransfer, cantidad: 2 }]);
+
+    const cancel = () => db.query<{ ok: boolean }>(`select cancelar_pedido('${rows[0].token}') as ok`);
+    expect((await cancel()).rows[0].ok).toBe(true);
+    expect((await cancel()).rows[0].ok).toBe(false);
+    expect(await stock("CPU-001")).toBe(before);
+  });
+
+  it("si una pieza no alcanza, no queda nada a medias", async () => {
+    const before = await stock("CPU-001");
+    await expect(create([{ sku: "CPU-001", cantidad: 1 }, { sku: "RAM-006", cantidad: 1 }])).rejects.toThrow(/STOCK:RAM-006/);
+    expect(await stock("CPU-001")).toBe(before);
+  });
+
+  it("rechaza cantidades negativas", async () => {
+    await expect(create([{ sku: "CPU-001", cantidad: -3 }])).rejects.toThrow(/CANTIDAD/);
+  });
+
+  it("un visitante no puede llamar a las funciones", async () => {
+    await expect(as("anon", null, "select cancelar_pedido(gen_random_uuid())")).rejects.toThrow(/permission denied/);
   });
 });

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { kits } from "@/data/kits";
+import { AddToCart } from "./add-to-cart";
 import { fromSkus, toQuery } from "@/lib/build";
 import type { Category } from "@/data/seed";
 import { money } from "@/lib/money";
@@ -38,6 +39,7 @@ export function KitList({ products }: { products: Product[] }) {
                 {money.format(parts.reduce((total, p) => total + p.priceTransfer, 0))}
               </p>
               <p className="text-sm text-muted">Total por transferencia</p>
+              {complete && <AddToCart build={{ name: kit.name, skus: kit.skus }} className="mt-3 min-h-11 w-full rounded-full bg-accent px-5 font-medium text-on-accent" />}
               <Link href={`/armar?${toQuery(fromSkus(kit.skus, products))}`} className="pill mt-3 flex min-h-11 items-center justify-center rounded-full border border-control px-5 hover:border-accent">
                 Editar en el armador
               </Link>

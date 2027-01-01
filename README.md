@@ -16,8 +16,16 @@ Sin claves de Supabase la tienda usa los datos de ejemplo de `src/data/seed.ts`.
 ## Conectar Supabase
 
 1. Creá un proyecto en Supabase.
-2. En el SQL Editor corré, en este orden: `supabase/migrations/0001_schema.sql`, `supabase/migrations/0002_rls.sql` y `supabase/seed.sql`.
-3. Copiá `.env.example` como `.env.local` y completá las dos claves.
+2. En el SQL Editor corré, en este orden, los archivos de `supabase/migrations/` y después `supabase/seed.sql`.
+3. Copiá `.env.example` como `.env.local` y completá las claves. La secreta (`SUPABASE_SECRET_KEY`) es la que permite tomar pedidos: va solo en el servidor y nunca se sube al repo.
+
+## Mercado Pago en modo de prueba
+
+1. En [Mercado Pago Developers](https://www.mercadopago.com.ar/developers) creá una aplicación de Checkout Pro.
+2. Copiá el Access Token de las credenciales de prueba en `MP_ACCESS_TOKEN`.
+3. Para pagar usá una cuenta compradora de prueba y sus tarjetas de prueba, en una ventana de incógnito.
+
+Sin ese token la tienda funciona igual, solo con transferencia simulada. En local no llega el aviso automático: el pago se confirma al volver a la página del pedido.
 
 ## Comandos
 

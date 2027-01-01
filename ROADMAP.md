@@ -102,11 +102,11 @@ Cada tarea cierra con su commit y se tilda acá.
 **Listo cuando:** funciona fluido en un celular de gama media.
 
 ### Sprint 6: carrito y checkout
-- [ ] Carrito con armados como grupo
-- [ ] Precio contado y cuotas, impuestos y envío
-- [ ] Compra rápida sin cuenta
+- [x] Carrito con armados como grupo
+- [x] Precio contado y cuotas, impuestos y envío
+- [x] Compra rápida sin cuenta
 - [ ] Mercado Pago de prueba y estados del pago
-- [ ] Email de confirmación, link de WhatsApp y resumen descargable
+- [x] Email de confirmación, link de WhatsApp y resumen descargable (el email es una vista previa)
 
 **Listo cuando:** una compra de prueba va de punta a punta y descuenta stock.
 

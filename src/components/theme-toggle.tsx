@@ -1,6 +1,6 @@
 "use client";
 
-export function ThemeToggle() {
+export function ThemeToggle({ className = "" }: { className?: string }) {
   function toggle() {
     const root = document.documentElement;
     const next = root.dataset.theme === "light" ? "dark" : "light";
@@ -13,7 +13,7 @@ export function ThemeToggle() {
   }
 
   return (
-    <button type="button" onClick={toggle} aria-label="Cambiar tema" className="min-h-11 rounded-full border border-control px-3 sm:px-5">
+    <button type="button" onClick={toggle} aria-label="Cambiar tema" className={`min-h-11 rounded-full border border-control px-5 ${className}`}>
       Tema
     </button>
   );

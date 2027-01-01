@@ -98,7 +98,7 @@ export function measure(slot: SlotId, build: Build): string {
     case "storage":
     case "storage2": return String(s.formato);
     case "psu": return `Formato ${s.formato}`;
-    case "case": return `Admite placa de ${s.max_gpu_mm} mm y cooler de ${s.max_cooler_mm} mm`;
+    case "case": return `Admite placa de ${s.max_gpu_mm} mm, cooler de ${s.max_cooler_mm} mm y radiador de ${s.max_radiador_mm ?? "?"} mm`;
     case "cooler": return s.tipo === "líquida" ? `Radiador de ${s.radiador_mm} mm` : `${s.alto_mm} mm de alto`;
   }
 }
