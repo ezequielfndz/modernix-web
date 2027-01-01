@@ -12,6 +12,7 @@ const links = [
   { href: "/#categorias", label: "Componentes" },
   { href: "/kits", label: "Kits" },
   { href: "/armar", label: "Armá tu PC" },
+  { href: "/cuenta", label: "Mi cuenta" },
 ];
 
 export function Header() {

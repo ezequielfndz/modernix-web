@@ -4,11 +4,12 @@ import { createClient } from "@supabase/supabase-js";
 import { products } from "@/data/seed";
 import type { CartBuild } from "./cart";
 import { zones, type CheckoutData } from "./checkout";
+import type { Status } from "./status";
 
 export interface Order {
   token: string;
   createdAt: string;
-  status: "pendiente" | "pagado" | "preparando" | "enviado" | "entregado" | "cancelado";
+  status: Status;
   method: CheckoutData["medio"];
   invoice: "A" | "B";
   contact: CheckoutData["contacto"];
@@ -35,7 +36,7 @@ export const ordersReady = !url || !!secret;
 const admin = () => createClient(url!, secret!, { auth: { persistSession: false } });
 const memory = ((globalThis as { modernixOrders?: Map<string, Order> }).modernixOrders ??= new Map<string, Order>());
 
-export async function createOrder(items: { sku: string; cantidad: number }[], data: CheckoutData, builds: CartBuild[]): Promise<string> {
+export async function createOrder(items: { sku: string; cantidad: number }[], data: CheckoutData, builds: CartBuild[], userId: string | null | undefined = null): Promise<string> {
   if (url) {
     const { data: token, error } = await admin().rpc("crear_pedido", {
       p_items: items,
@@ -45,6 +46,7 @@ export async function createOrder(items: { sku: string; cantidad: number }[], da
       p_medio: data.medio,
       p_comprobante: data.comprobante,
       p_armados: builds,
+      p_user: userId ?? null,
     });
     const short = error?.message.match(/STOCK:(\S+)/);
     if (short) throw new StockError(short[1]);
@@ -93,24 +95,39 @@ export async function getOrder(token: string): Promise<Order | null> {
   if (!url) return memory.get(token) ?? null;
   const { data, error } = await admin()
     .from("orders")
-    .select("token, created_at, estado, medio_pago, comprobante, contacto, entrega, costo_envio, armados, order_items(cantidad, precio, products(sku, marca, modelo))")
+    .select(columns)
     .eq("token", token)
     .maybeSingle()
     .overrideTypes<OrderRow, { merge: false }>();
   if (error) throw new Error(`No se pudo leer el pedido: ${error.message}`);
   if (!data) return null;
-  return {
-    token: data.token,
-    createdAt: data.created_at,
-    status: data.estado,
-    method: data.medio_pago,
-    invoice: data.comprobante,
-    contact: data.contacto,
-    delivery: data.entrega,
-    shipping: data.costo_envio,
-    builds: data.armados,
-    lines: data.order_items.map((i) => ({ sku: i.products.sku, name: `${i.products.marca} ${i.products.modelo}`, qty: i.cantidad, price: i.precio })),
-  };
+  return toOrder(data);
+}
+
+const columns = "token, created_at, estado, medio_pago, comprobante, contacto, entrega, costo_envio, armados, order_items(cantidad, precio, products(sku, marca, modelo))";
+
+const toOrder = (data: OrderRow): Order => ({
+  token: data.token,
+  createdAt: data.created_at,
+  status: data.estado,
+  method: data.medio_pago,
+  invoice: data.comprobante,
+  contact: data.contacto,
+  delivery: data.entrega,
+  shipping: data.costo_envio,
+  builds: data.armados,
+  lines: data.order_items.map((i) => ({ sku: i.products.sku, name: `${i.products.marca} ${i.products.modelo}`, qty: i.cantidad, price: i.precio })),
+});
+
+/** Los últimos pedidos; con userId, solo los de esa cuenta. Quien llama comprueba el permiso. */
+export async function listOrders(userId?: string): Promise<Order[]> {
+  if (!url || !secret) return [];
+  await admin().rpc("vencer_pedidos");
+  let query = admin().from("orders").select(columns).order("created_at", { ascending: false }).limit(30);
+  if (userId) query = query.eq("user_id", userId);
+  const { data, error } = await query.overrideTypes<OrderRow[], { merge: false }>();
+  if (error) throw new Error(`No se pudieron leer los pedidos: ${error.message}`);
+  return data.map(toOrder);
 }
 
 /** Solo pasa a pagado lo que estaba pendiente. */
@@ -134,4 +151,12 @@ export async function cancelOrder(token: string) {
   }
   const { error } = await admin().rpc("cancelar_pedido", { p_token: token });
   if (error) throw new Error(`No se pudo cancelar: ${error.message}`);
+}
+
+/** Avanza un pedido; el filtro por estado evita pisar un cambio hecho en otro lado. */
+export async function setStatus(token: string, from: Status, to: Status) {
+  if (to === "cancelado") return cancelOrder(token);
+  if (!isToken(token) || !url || !secret) return;
+  const { error } = await admin().from("orders").update({ estado: to }).eq("token", token).eq("estado", from);
+  if (error) throw new Error(`No se pudo cambiar el estado: ${error.message}`);
 }

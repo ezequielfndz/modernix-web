@@ -6,11 +6,10 @@ import { includedTax } from "@/lib/checkout";
 import { confirmPayment } from "@/lib/mercadopago";
 import { money } from "@/lib/money";
 import { getOrder, total } from "@/lib/orders";
+import { statusNames } from "@/lib/status";
 import { cancel, payWithMercadoPago, simulateTransfer } from "./actions";
 
 export const metadata: Metadata = { title: "Tu pedido", robots: { index: false }, referrer: "no-referrer" };
-
-const titles = { pendiente: "Pago pendiente", pagado: "Pago confirmado", preparando: "En preparación", enviado: "Enviado", entregado: "Entregado", cancelado: "Pedido cancelado" };
 
 export default async function OrderPage({ params, searchParams }: { params: Promise<{ token: string }>; searchParams: Promise<{ payment_id?: string }> }) {
   const { token } = await params;
@@ -32,13 +31,13 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
     <div className="mx-auto max-w-3xl space-y-8">
       <div>
         <p className="text-muted">Pedido {number}</p>
-        <h1 className="font-display text-4xl font-black leading-none md:text-5xl">{titles[order.status]}</h1>
+        <h1 className="font-display text-4xl font-black leading-none md:text-5xl">{statusNames[order.status]}</h1>
         <p role="status" className={`mt-3 ${rejected ? "text-error" : "text-muted"}`}>
           {rejected
             ? "Mercado Pago rechazó el pago. Podés intentar de nuevo con otra tarjeta de prueba."
             : pending
               ? order.method === "transferencia"
-                ? `Transferí ${money.format(amount)}. Alias de ejemplo: MODERNIX.DEMO (no transfieras nada).`
+                ? `Transferí ${money.format(amount)}. Alias de ejemplo: MODERNIX.DEMO (no transfieras nada). La reserva dura 24 horas.`
                 : "Falta pagar. Si ya pagaste, puede tardar unos minutos en confirmarse: recargá la página."
               : order.status === "cancelado"
                 ? "Las piezas volvieron al stock."

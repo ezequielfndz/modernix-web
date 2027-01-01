@@ -32,7 +32,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <footer className="border-t border-line text-sm text-muted print:hidden">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 px-4 py-2 md:px-8">
             <p className="py-3">Demo: no se vende nada, precios de ejemplo</p>
-            <Link className="ml-auto py-3 hover:text-accent" href="/garantia">Garantía y cambios</Link>
+            <Link className="ml-auto py-3 hover:text-accent" href="/panel?demo=1">Panel de vendedor (demo)</Link>
+            <Link className="py-3 hover:text-accent" href="/garantia">Garantía y cambios</Link>
             <Link className="py-3 hover:text-accent" href="/arrepentimiento">Botón de arrepentimiento</Link>
           </div>
         </footer>

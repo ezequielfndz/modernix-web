@@ -30,8 +30,11 @@ beforeAll(async () => {
   await db.exec(read("supabase/migrations/0002_rls.sql"));
   await db.exec(read("supabase/migrations/0004_radiador.sql"));
   await db.exec(read("supabase/migrations/0005_pedidos.sql"));
+  await db.exec(read("supabase/migrations/0006_cuenta_panel.sql"));
   await db.exec(read("supabase/seed.sql"));
   await db.exec(read("supabase/seed.sql"));
+  await db.exec(read("supabase/resenas_ejemplo.sql"));
+  await db.exec(read("supabase/resenas_ejemplo.sql"));
 });
 
 describe("datos de ejemplo", () => {
@@ -108,5 +111,51 @@ describe("pedidos", () => {
 
   it("un visitante no puede llamar a las funciones", async () => {
     await expect(as("anon", null, "select cancelar_pedido(gen_random_uuid())")).rejects.toThrow(/permission denied/);
+  });
+});
+
+describe("cuentas, reseñas y vencimiento", () => {
+  const user = "00000000-0000-0000-0000-00000000000c";
+  const order = async (owner: string | null) => {
+    const { rows } = await db.query<{ token: string }>(
+      `select crear_pedido('[{"sku":"CPU-002","cantidad":1}]', '{}', '{}', 'Envío a domicilio', 'transferencia', 'B', '[]', ${owner ? `'${owner}'` : "null"}) as token`,
+    );
+    return rows[0].token;
+  };
+  const review = (text: string) => db.query(`select crear_resena('${user}', 'CPU-002', 'Ana', 5, '${text}')`);
+  const stock = async () => (await db.query<{ stock: number }>("select stock from products where sku = 'CPU-002'")).rows[0].stock;
+
+  it("las reseñas de ejemplo no se duplican y se leen sin datos del comprador", async () => {
+    expect((await as("anon", null, "select texto, autor from reviews")).rows).toHaveLength(4);
+    await expect(as("anon", null, "select user_id from reviews")).rejects.toThrow(/permission denied/);
+    await expect(as("anon", null, "select order_id from reviews")).rejects.toThrow(/permission denied/);
+  });
+
+  it("solo reseña quien pagó, y una sola vez por producto", async () => {
+    await db.exec(`insert into auth.users values ('${user}')`);
+    const token = await order(user);
+    await expect(review("sin pagar")).rejects.toThrow(/SIN_COMPRA/);
+    await db.exec(`update orders set estado = 'pagado' where token = '${token}'`);
+    await review("buena");
+    await review("muy buena");
+    const { rows } = await db.query<{ texto: string }>(`select texto from reviews where user_id = '${user}'`);
+    expect(rows).toEqual([{ texto: "muy buena" }]);
+  });
+
+  it("un pedido sin pagar vence a las 24 horas y devuelve el stock", async () => {
+    const before = await stock();
+    const old = await order(null);
+    const recent = await order(null);
+    await db.exec(`update orders set created_at = now() - interval '25 hours' where token = '${old}'`);
+    const { rows } = await db.query<{ n: number }>("select vencer_pedidos() as n");
+    expect(rows[0].n).toBe(1);
+    expect(await stock()).toBe(before - 1);
+    const states = await db.query<{ estado: string }>(`select estado from orders where token in ('${old}', '${recent}') order by created_at`);
+    expect(states.rows.map((r) => r.estado)).toEqual(["cancelado", "pendiente"]);
+  });
+
+  it("un visitante no puede crear reseñas ni pedidos por su cuenta", async () => {
+    await expect(as("authenticated", user, `select crear_resena('${user}', 'CPU-002', 'x', 5, 'x')`)).rejects.toThrow(/permission denied/);
+    await expect(as("anon", null, "select vencer_pedidos()")).rejects.toThrow(/permission denied/);
   });
 });

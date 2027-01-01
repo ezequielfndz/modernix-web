@@ -4,6 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AddToCart } from "@/components/add-to-cart";
 import { LocalDataNotice } from "@/components/local-data-notice";
+import { ReviewForm } from "@/components/review-form";
+import { productReviews } from "@/lib/reviews";
 import { stockLabel } from "@/lib/stock";
 import { getCatalog } from "@/lib/catalog";
 import { categoryImage, findCategory } from "@/lib/categories";
@@ -67,6 +69,7 @@ export default async function ProductPage({ params }: Props) {
   const stock = stockLabel(product);
   const groups = compatibility(product, products);
   const installment = Math.round(product.priceList / 6);
+  const reviews = await productReviews(product.sku);
 
   return (
     <article className="space-y-12">
@@ -171,6 +174,24 @@ export default async function ProductPage({ params }: Props) {
           </p>
         </section>
       )}
+
+      <section aria-labelledby="titulo-resenas" className="max-w-prose">
+        <h2 id="titulo-resenas" className="subrayado-ola mb-4 font-display text-3xl font-black">Reseñas</h2>
+        {reviews.length === 0 ? (
+          <p className="text-muted">Todavía nadie opinó sobre este producto.</p>
+        ) : (
+          <ul className="space-y-3">
+            {reviews.map((r) => (
+              <li key={r.id} className="border border-line bg-surface p-4">
+                <p className="font-semibold">{r.rating} de 5, {r.author}</p>
+                <p className="mt-1">{r.text}</p>
+                {r.example && <p className="mt-1 text-sm text-muted">Texto de muestra para la demo, no es de un comprador.</p>}
+              </li>
+            ))}
+          </ul>
+        )}
+        <ReviewForm sku={product.sku} />
+      </section>
     </article>
   );
 }

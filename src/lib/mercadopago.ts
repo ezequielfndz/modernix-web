@@ -25,6 +25,9 @@ export async function paymentUrl(order: Order, origin: string) {
         ...(order.shipping ? [{ id: "envio", title: order.delivery.zona, quantity: 1, unit_price: order.shipping, currency_id: "ARS" }] : []),
       ],
       external_reference: order.token,
+      // El link de pago vence junto con la reserva del stock.
+      expires: true,
+      expiration_date_to: new Date(new Date(order.createdAt).getTime() + 24 * 3_600_000).toISOString(),
       back_urls: { success: back, failure: back, pending: back },
       ...(online && { auto_return: "approved", notification_url: `${origin}/api/mercadopago` }),
     }),

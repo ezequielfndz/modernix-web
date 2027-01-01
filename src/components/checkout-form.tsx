@@ -33,7 +33,7 @@ function Choice({ name, value, checked, onChange, title, note, disabled }: { nam
   );
 }
 
-export function CheckoutForm({ products, mercadoPago }: { products: Product[]; mercadoPago: boolean }) {
+export function CheckoutForm({ products, mercadoPago, email }: { products: Product[]; mercadoPago: boolean; email?: string }) {
   const cart = useCart();
   const router = useRouter();
   const [zona, setZona] = useState(zones[0].name);
@@ -89,7 +89,7 @@ export function CheckoutForm({ products, mercadoPago }: { products: Product[]; m
           <p className="mb-3 text-sm text-muted">Es una demo: podés usar datos inventados.</p>
           <div className="grid gap-4 sm:grid-cols-2">
             <Field name="nombre" label="Nombre y apellido" autoComplete="name" error={errors.nombre} />
-            <Field name="email" label="Email" type="email" autoComplete="email" error={errors.email} />
+            <Field name="email" label="Email" type="email" defaultValue={email} autoComplete="email" error={errors.email} />
             <Field name="telefono" label="Teléfono" type="tel" autoComplete="tel" error={errors.telefono} />
           </div>
         </fieldset>

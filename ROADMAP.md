@@ -105,15 +105,15 @@ Cada tarea cierra con su commit y se tilda acá.
 - [x] Carrito con armados como grupo
 - [x] Precio contado y cuotas, impuestos y envío
 - [x] Compra rápida sin cuenta
-- [ ] Mercado Pago de prueba y estados del pago
+- [x] Mercado Pago de prueba y estados del pago
 - [x] Email de confirmación, link de WhatsApp y resumen descargable (el email es una vista previa)
 
 **Listo cuando:** una compra de prueba va de punta a punta y descuenta stock.
 
 ### Sprint 7: cuenta y panel
-- [ ] Login y pedidos del cliente
-- [ ] Panel mínimo: stock, precios y estado de pedidos
-- [ ] Reseñas de compradores
+- [x] Login y pedidos del cliente
+- [x] Panel mínimo: stock, precios y estado de pedidos
+- [x] Reseñas de compradores
 
 **Listo cuando:** un cambio de stock en el panel se ve en la tienda.
 

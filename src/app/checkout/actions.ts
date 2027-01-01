@@ -8,6 +8,7 @@ import { validate } from "@/lib/checkout";
 import { mercadoPagoReady, paymentUrl } from "@/lib/mercadopago";
 import { createOrder, getOrder, ordersReady, StockError } from "@/lib/orders";
 import { allow } from "@/lib/rate-limit";
+import { getUser } from "@/lib/session";
 
 export type CheckoutResult = { token: string; pay?: string } | { errors: Record<string, string> };
 
@@ -29,7 +30,7 @@ export async function placeOrder(fields: Record<string, string>, rawCart: string
 
   let token: string;
   try {
-    token = await createOrder(items, data, cart.builds);
+    token = await createOrder(items, data, cart.builds, (await getUser())?.id);
   } catch (error) {
     if (error instanceof StockError) {
       const product = (await getCatalog()).products.find((p) => p.sku === error.sku);
