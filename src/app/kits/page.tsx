@@ -14,7 +14,7 @@ export default async function KitsPage() {
       <h1 className="font-display text-4xl font-black leading-none md:text-5xl">Equipos ya armados</h1>
       <p className="mt-3 mb-6 max-w-prose text-muted">Piezas compatibles entre sí, con el precio sumado.</p>
       <LocalDataNotice source={source} />
-      <KitList products={products} />
+      <KitList level="h2" products={products} />
     </>
   );
 }

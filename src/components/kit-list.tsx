@@ -11,7 +11,7 @@ const part: Record<Category, string> = {
   storage: "Disco", psu: "Fuente", case: "Gabinete", cooler: "Cooler",
 };
 
-export function KitList({ products }: { products: Product[] }) {
+export function KitList({ products, level: Title = "h3" }: { products: Product[]; level?: "h2" | "h3" }) {
   return (
     <ul className="grid gap-4 lg:grid-cols-3">
       {kits.map((kit) => {
@@ -19,7 +19,7 @@ export function KitList({ products }: { products: Product[] }) {
         const complete = parts.length === kit.skus.length && parts.every((p) => p.stock > 0);
         return (
           <li key={kit.id} className="flex flex-col border border-t-4 border-line border-t-spark bg-surface p-5">
-            <h3 className="font-display text-2xl font-black">{kit.name}</h3>
+            <Title className="font-display text-2xl font-black">{kit.name}</Title>
             <p className="text-muted">{kit.use}</p>
             <dl className="mt-4 divide-y divide-line border-y border-line text-sm">
               {parts.map((p) => (

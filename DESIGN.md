@@ -51,7 +51,8 @@ El estado nunca se comunica solo con color: siempre lleva texto.
 
 ## Movimiento
 - Logo: se llena con una ola en 4,5 s, una sola vez por carga
-- Olas de fondo en accent con poca opacidad, ciclos de 18 y 28 s
+- Olas en accent con poca opacidad, solo en el pie, ciclos de 18 y 28 s
+- Movimiento suave: entrada de portada (500 ms), aparición al hacer scroll, tarjetas que suben 4 px. Solo opacity y transform, y nada con "reducir movimiento"
 - Presionar: escala 0.97 en 120 ms
 - Pieza entrando al gabinete: hasta 300 ms, `cubic-bezier(0.23, 1, 0.32, 1)`
 - Cambio de tema y teclado: sin animación

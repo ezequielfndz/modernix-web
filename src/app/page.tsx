@@ -21,14 +21,14 @@ export default async function Home() {
   return (
     <div className="space-y-16">
       <section className="banda -mt-8 grid items-center gap-4 py-10 md:grid-cols-[1.1fr_1fr] md:py-14">
-        <div>
+        <div className="entra">
           <h1 className="font-display text-5xl font-black leading-none text-balance lg:text-7xl">
             Tu PC, <span className="text-spark">pieza por pieza</span>
           </h1>
           <p className="mt-4 max-w-md text-lg text-muted">
             Componentes con sus medidas y consumo a la vista, para saber si encajan antes de comprar.
           </p>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="entra entra-despues mt-6 flex flex-wrap gap-3">
             <Link href="/armar" className="pill inline-flex min-h-11 items-center rounded-full bg-spark px-6 font-medium text-on-spark">
               Armá tu PC
             </Link>
@@ -44,11 +44,11 @@ export default async function Home() {
           height={900}
           preload
           sizes="(min-width: 768px) 30rem, 70vw"
-          className="mx-auto w-full max-w-[30rem]"
+          className="entra-imagen mx-auto w-full max-w-[30rem]"
         />
       </section>
 
-      <section id="categorias" aria-labelledby="titulo-categorias">
+      <section id="categorias" aria-labelledby="titulo-categorias" className="aparece">
         <h2 id="titulo-categorias" className="subrayado-ola mb-4 font-display text-3xl font-black">Componentes</h2>
         <LocalDataNotice source={source} />
         <ul className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -56,7 +56,7 @@ export default async function Home() {
             const count = products.filter((p) => p.category === id).length;
             return (
               <li key={id}>
-                <Link href={`/productos/${id}`} className="pill group flex h-full flex-col border border-b-4 border-line border-b-spark bg-surface hover:border-accent hover:border-b-spark">
+                <Link href={`/productos/${id}`} className="tarjeta pill group flex h-full flex-col border border-b-4 border-line border-b-spark bg-surface hover:border-accent hover:border-b-spark">
                   <span className="block bg-plate p-4">
                     <Image
                       src={categoryImage(id)}
@@ -64,7 +64,6 @@ export default async function Home() {
                       width={640}
                       height={640}
                       sizes="(min-width: 768px) 18rem, 45vw"
-                      className="motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out motion-safe:group-hover:-translate-y-1"
                     />
                   </span>
                   <span className="px-4 py-3">
@@ -78,7 +77,7 @@ export default async function Home() {
         </ul>
       </section>
 
-      <section aria-labelledby="titulo-armador" className="grid items-center gap-8 md:grid-cols-2">
+      <section aria-labelledby="titulo-armador" className="aparece grid items-center gap-8 md:grid-cols-2">
         <div className="bg-plate p-8">
           <Image src={categoryImage("case")} alt="" width={640} height={640} sizes="(min-width: 768px) 28rem, 80vw" className="mx-auto w-full max-w-md" />
         </div>
@@ -96,7 +95,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="titulo-kits">
+      <section aria-labelledby="titulo-kits" className="aparece">
         <h2 id="titulo-kits" className="subrayado-ola mb-4 font-display text-3xl font-black">Equipos ya armados</h2>
         <KitList products={products} />
       </section>

@@ -11,7 +11,7 @@ export default function Page() {
       <ul className="!mt-0 !list-none space-y-3 !pl-0">
         {guides.map((g) => (
           <li key={g.slug}>
-            <Link href={`/guias/${g.slug}`} className="block border border-line bg-surface p-4 hover:border-accent">
+            <Link href={`/guias/${g.slug}`} className="tarjeta block border border-line bg-surface p-4 hover:border-accent">
               <span className="block font-display text-xl font-black">{g.title}</span>
               <span className="block text-muted">{g.intro}</span>
             </Link>

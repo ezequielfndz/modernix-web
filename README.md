@@ -2,7 +2,24 @@
 
 Tienda demo de componentes de PC con armador y control de compatibilidad. No vende nada: precios y stock son de ejemplo.
 
-Next.js, React, TypeScript, Tailwind y Supabase.
+Next.js, React, TypeScript, Tailwind y Supabase. Demo: <https://modernix-web.vercel.app/>
+
+![Portada](docs/capturas/portada.webp)
+
+| Armador con boceto 3D | Catálogo con filtros |
+| --- | --- |
+| ![Armador](docs/capturas/armador.webp) | ![Catálogo](docs/capturas/catalogo.webp) |
+
+![Ficha en tema oscuro](docs/capturas/ficha-oscura.webp)
+
+## Decisiones
+
+- **La compatibilidad es código propio con pruebas.** Socket, memoria, medidas, BIOS y watts salen de la ficha de cada pieza, y el armador muestra aparte lo que no encaja.
+- **El pedido se resuelve en el servidor.** El navegador manda códigos y cantidades; la base reserva el stock en una sola transacción y libera lo que no se paga a las 24 horas.
+- **Permisos en la base.** RLS en Supabase, y la clave secreta solo del lado del servidor.
+- **El 3D no es obligatorio.** Three.js se descarga solo en el armador, y hay un plano para quien no tiene WebGL o pide menos movimiento.
+- **Movimiento con CSS.** Sin librerías de animación; se apaga con "reducir movimiento".
+- **Demo honesta.** Las marcas propias y los precios son de ejemplo, los pagos van en modo de prueba y el panel de muestra oculta los datos.
 
 ## Correr en local
 

@@ -32,7 +32,7 @@ export default async function AccountPage() {
         <ul className="space-y-3">
           {orders.map((o) => (
             <li key={o.token}>
-              <Link href={`/pedido/${o.token}`} className="block border border-line bg-surface p-4 hover:border-accent">
+              <Link href={`/pedido/${o.token}`} className="tarjeta block border border-line bg-surface p-4 hover:border-accent">
                 <span className="flex flex-wrap items-baseline justify-between gap-x-3">
                   <span className="font-semibold">Pedido {o.token.slice(0, 8).toUpperCase()}</span>
                   <span className="font-display text-xl font-black">{money.format(total(o))}</span>
