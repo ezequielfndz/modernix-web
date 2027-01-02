@@ -42,7 +42,6 @@ button:active, .pill:active { transform: scale(0.97); }
 }
 
 /* Segundo color: detalles que cortan el azul. En el tema claro, nunca en texto chico. */
-.banda .ola-rapida path { fill: var(--spark); }
 .subrayado-ola::after {
   content: ""; display: block; width: 72px; height: 8px; margin-top: 8px; background: var(--spark);
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8'%3E%3Cpath d='M0 4q6-5 12 0t12 0' fill='none' stroke='black' stroke-width='3'/%3E%3C/svg%3E") repeat-x;
@@ -52,6 +51,8 @@ button:active, .pill:active { transform: scale(0.97); }
 .banda {
   --ink: #ffffff; --muted: #a7b0bd; --accent: #8b97ff; --on-accent: #000e1f; --control: #6b7c96;
   background: #0b1b30; color: var(--ink);
+  /* De borde a borde sin scroll horizontal: la sombra pinta los costados. */
+  box-shadow: 0 0 0 100vmax #0b1b30; clip-path: inset(0 -100vmax);
 }
 html { scroll-padding-top: 1rem; }
 
